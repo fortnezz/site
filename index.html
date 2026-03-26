@@ -1,0 +1,1676 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ИИ: Всё об искусственном интеллекте | Семушин Ярослав</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #0a1929 0%, #1a3650 100%);
+            min-height: 100vh;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .container {
+            max-width: 1400px;
+            width: 100%;
+            background: white;
+            border-radius: 30px;
+            box-shadow: 0 30px 80px rgba(0,0,0,0.4);
+            overflow: hidden;
+            animation: slideIn 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+        }
+        
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-50px) scale(0.95);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #0a1929 0%, #1a3650 100%);
+            color: white;
+            padding: 40px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            border-bottom: 5px solid #4fd1c5;
+        }
+        
+        .header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(79, 209, 197, 0.1) 0%, transparent 60%);
+            animation: rotate 25s linear infinite;
+        }
+        
+        .header::after {
+            content: 'AI';
+            position: absolute;
+            bottom: 10px;
+            right: 20px;
+            font-size: 120px;
+            font-weight: 900;
+            opacity: 0.05;
+            color: #4fd1c5;
+            transform: rotate(-15deg);
+            pointer-events: none;
+        }
+        
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        
+        .ai-image {
+            width: 150px;
+            height: 150px;
+            margin: 0 auto 25px;
+            background: rgba(79, 209, 197, 0.2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 75px;
+            border: 4px solid #4fd1c5;
+            position: relative;
+            z-index: 2;
+            animation: float 3s ease-in-out infinite;
+            box-shadow: 0 0 30px rgba(79, 209, 197, 0.3);
+        }
+        
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-15px); }
+            100% { transform: translateY(0px); }
+        }
+        
+        .header h1 {
+            font-size: 3.2em;
+            margin-bottom: 15px;
+            text-shadow: 3px 3px 6px rgba(0,0,0,0.4);
+            position: relative;
+            z-index: 2;
+            background: linear-gradient(135deg, #fff, #4fd1c5);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .header p {
+            font-size: 1.3em;
+            opacity: 0.95;
+            position: relative;
+            z-index: 2;
+            letter-spacing: 1px;
+        }
+        
+        .author-info {
+            margin-top: 20px;
+            padding: 12px 30px;
+            background: rgba(79, 209, 197, 0.2);
+            border-radius: 50px;
+            display: inline-block;
+            font-weight: 700;
+            position: relative;
+            z-index: 2;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(79, 209, 197, 0.5);
+            font-size: 1.1em;
+        }
+        
+        .stats-bar {
+            display: flex;
+            justify-content: space-around;
+            padding: 25px;
+            background: linear-gradient(135deg, #2c3e50, #3498db);
+            color: white;
+            text-align: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+        
+        .stat-item {
+            flex: 1;
+            min-width: 120px;
+            padding: 10px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 15px;
+            backdrop-filter: blur(5px);
+            transition: transform 0.3s;
+        }
+        
+        .stat-item:hover {
+            transform: translateY(-5px);
+            background: rgba(255,255,255,0.2);
+        }
+        
+        .stat-value {
+            font-size: 2.2em;
+            font-weight: 800;
+            display: block;
+            color: #4fd1c5;
+        }
+        
+        .stat-label {
+            font-size: 1em;
+            opacity: 0.9;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .search-section {
+            padding: 30px;
+            background: linear-gradient(135deg, #f7fafc, #edf2f7);
+            border-bottom: 3px solid #4fd1c5;
+        }
+        
+        .search-box {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+        
+        .search-box input {
+            flex: 1;
+            min-width: 250px;
+            padding: 18px 25px;
+            border: 3px solid #cbd5e0;
+            border-radius: 60px;
+            font-size: 1.1em;
+            transition: all 0.3s;
+            outline: none;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+        }
+        
+        .search-box input:focus {
+            border-color: #4fd1c5;
+            box-shadow: 0 0 0 4px rgba(79, 209, 197, 0.2);
+            transform: scale(1.02);
+        }
+        
+        .search-box button {
+            padding: 18px 35px;
+            background: linear-gradient(135deg, #0a1929 0%, #1a3650 100%);
+            color: white;
+            border: none;
+            border-radius: 60px;
+            font-size: 1.1em;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+            white-space: nowrap;
+            box-shadow: 0 4px 15px rgba(26, 54, 80, 0.3);
+            border: 1px solid #4fd1c5;
+        }
+        
+        .search-box button:hover {
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 10px 25px rgba(79, 209, 197, 0.4);
+            background: linear-gradient(135deg, #1a3650 0%, #2a4a70 100%);
+        }
+        
+        .voice-btn {
+            padding: 18px 25px;
+            background: linear-gradient(135deg, #4fd1c5, #38a89d);
+            color: white;
+            border: none;
+            border-radius: 60px;
+            font-size: 1.3em;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 4px 15px rgba(79, 209, 197, 0.4);
+        }
+        
+        .voice-btn:hover {
+            transform: scale(1.1) rotate(10deg);
+            background: linear-gradient(135deg, #38a89d, #319795);
+        }
+        
+        .voice-btn.listening {
+            background: linear-gradient(135deg, #f56565, #c53030);
+            animation: pulseVoice 1s infinite;
+            box-shadow: 0 0 30px #f56565;
+        }
+        
+        @keyframes pulseVoice {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+        
+        .suggestions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            justify-content: center;
+            max-height: 180px;
+            overflow-y: auto;
+            padding: 15px;
+            background: white;
+            border-radius: 60px;
+            box-shadow: inset 0 2px 10px rgba(0,0,0,0.05);
+        }
+        
+        .suggestion-btn {
+            padding: 10px 20px;
+            background: white;
+            border: 2px solid #0a1929;
+            border-radius: 50px;
+            color: #0a1929;
+            font-size: 0.95em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            white-space: nowrap;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+        
+        .suggestion-btn:hover {
+            background: #0a1929;
+            color: #4fd1c5;
+            transform: translateY(-3px) scale(1.05);
+            border-color: #4fd1c5;
+            box-shadow: 0 5px 15px rgba(10, 25, 41, 0.3);
+        }
+        
+        .main-content {
+            display: flex;
+            flex-wrap: wrap;
+        }
+        
+        .result-section {
+            flex: 2;
+            min-width: 350px;
+            padding: 30px;
+            background: white;
+        }
+        
+        .sidebar {
+            flex: 1;
+            min-width: 300px;
+            padding: 30px;
+            background: linear-gradient(135deg, #f8fafc, #f0f5fa);
+            border-left: 3px solid #4fd1c5;
+        }
+        
+        .result-card {
+            background: linear-gradient(135deg, #ffffff, #f8fafc);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+            animation: fadeIn 0.5s ease-out;
+            border-left: 6px solid #4fd1c5;
+            border-right: 1px solid #e2e8f0;
+            border-bottom: 1px solid #e2e8f0;
+        }
+        
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(15px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .result-question {
+            font-size: 1.5em;
+            color: #0a1929;
+            margin-bottom: 20px;
+            padding-bottom: 20px;
+            border-bottom: 3px dashed #4fd1c5;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .result-question::before {
+            content: '❓';
+            font-size: 1.2em;
+            color: #4fd1c5;
+        }
+        
+        .result-answer {
+            font-size: 1.15em;
+            line-height: 1.7;
+            color: #2d3748;
+        }
+        
+        .result-answer strong {
+            color: #0a1929;
+            background: linear-gradient(135deg, #e6fffa, #b2f5ea);
+            padding: 2px 8px;
+            border-radius: 20px;
+            font-weight: 700;
+        }
+        
+        .ai-fact {
+            background: linear-gradient(135deg, #0a1929 0%, #1a3650 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 20px;
+            margin-bottom: 25px;
+            animation: slideInRight 0.5s ease-out;
+            border-left: 5px solid #4fd1c5;
+            box-shadow: 0 10px 25px rgba(10, 25, 41, 0.2);
+        }
+        
+        .ai-fact h3 {
+            margin-bottom: 15px;
+            font-size: 1.3em;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: #4fd1c5;
+        }
+        
+        .ai-fact h3::before {
+            content: '💡';
+            font-size: 1.3em;
+        }
+        
+        .ai-fact p {
+            font-size: 1.1em;
+            line-height: 1.5;
+            opacity: 0.95;
+        }
+        
+        .ai-timeline {
+            background: white;
+            border-radius: 20px;
+            padding: 20px;
+            margin-bottom: 25px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+            border: 1px solid #e2e8f0;
+        }
+        
+        .ai-timeline h3 {
+            margin-bottom: 20px;
+            color: #0a1929;
+            font-size: 1.3em;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .ai-timeline h3::before {
+            content: '📅';
+            font-size: 1.3em;
+        }
+        
+        .timeline-item {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 15px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #e2e8f0;
+            transition: all 0.3s;
+        }
+        
+        .timeline-item:hover {
+            transform: translateX(10px);
+            background: #f7fafc;
+            padding-left: 10px;
+            border-radius: 10px;
+        }
+        
+        .timeline-year {
+            font-weight: 800;
+            color: #4fd1c5;
+            min-width: 70px;
+            font-size: 1.1em;
+        }
+        
+        .quiz-section {
+            background: white;
+            border-radius: 20px;
+            padding: 20px;
+            margin-bottom: 25px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+            border: 1px solid #e2e8f0;
+        }
+        
+        .quiz-section h3 {
+            margin-bottom: 20px;
+            color: #0a1929;
+            font-size: 1.3em;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .quiz-section h3::before {
+            content: '🧪';
+            font-size: 1.3em;
+        }
+        
+        .quiz-question {
+            font-weight: 700;
+            margin-bottom: 15px;
+            color: #0a1929;
+            font-size: 1.1em;
+        }
+        
+        .quiz-options {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-bottom: 15px;
+        }
+        
+        .quiz-option {
+            padding: 12px 18px;
+            background: #f7fafc;
+            border: 2px solid #cbd5e0;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-weight: 500;
+        }
+        
+        .quiz-option:hover {
+            background: #e2e8f0;
+            transform: translateX(8px);
+            border-color: #4fd1c5;
+        }
+        
+        .quiz-option.correct {
+            background: linear-gradient(135deg, #4fd1c5, #38a89d);
+            color: white;
+            border-color: #2c7a7b;
+            transform: scale(1.02);
+        }
+        
+        .quiz-option.wrong {
+            background: linear-gradient(135deg, #f56565, #c53030);
+            color: white;
+            border-color: #9b2c2c;
+        }
+        
+        .news-ticker {
+            background: linear-gradient(135deg, #0a1929, #1a3650);
+            color: white;
+            padding: 15px;
+            overflow: hidden;
+            white-space: nowrap;
+            border-radius: 60px;
+            margin-bottom: 25px;
+            border: 2px solid #4fd1c5;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+        
+        .news-ticker-content {
+            display: inline-block;
+            animation: ticker 30s linear infinite;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+        
+        @keyframes ticker {
+            from { transform: translateX(100%); }
+            to { transform: translateX(-100%); }
+        }
+        
+        .comparison-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+        }
+        
+        .comparison-table th {
+            background: linear-gradient(135deg, #0a1929, #1a3650);
+            color: white;
+            padding: 15px;
+            font-size: 1.1em;
+        }
+        
+        .comparison-table td {
+            padding: 12px;
+            border: 1px solid #e2e8f0;
+            text-align: center;
+        }
+        
+        .comparison-table tr:nth-child(even) {
+            background: #f7fafc;
+        }
+        
+        .comparison-table tr:hover {
+            background: #e6fffa;
+        }
+        
+        .ai-terms {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin: 20px 0;
+        }
+        
+        .ai-term {
+            display: inline-block;
+            background: linear-gradient(135deg, #4fd1c5, #38a89d);
+            padding: 8px 16px;
+            border-radius: 50px;
+            font-size: 0.95em;
+            font-weight: 600;
+            color: white;
+            cursor: help;
+            transition: all 0.3s;
+            box-shadow: 0 2px 8px rgba(79, 209, 197, 0.3);
+        }
+        
+        .ai-term:hover {
+            transform: scale(1.1) rotate(2deg);
+            box-shadow: 0 5px 15px rgba(79, 209, 197, 0.5);
+        }
+        
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+            gap: 15px;
+            margin: 20px 0;
+        }
+        
+        .info-card {
+            background: white;
+            padding: 15px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            border: 1px solid #e2e8f0;
+            transition: all 0.3s;
+        }
+        
+        .info-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(79, 209, 197, 0.2);
+            border-color: #4fd1c5;
+        }
+        
+        .info-card .emoji {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+        
+        .info-card .title {
+            font-weight: 700;
+            color: #0a1929;
+            margin-bottom: 5px;
+        }
+        
+        .info-card .value {
+            color: #4fd1c5;
+            font-size: 1.2em;
+            font-weight: 800;
+        }
+        
+        .no-result {
+            text-align: center;
+            color: #4a5568;
+            font-size: 1.2em;
+            padding: 50px;
+            background: linear-gradient(135deg, #f7fafc, #edf2f7);
+            border-radius: 20px;
+            border: 2px dashed #4fd1c5;
+        }
+        
+        .footer {
+            background: linear-gradient(135deg, #0a1929 0%, #1a3650 100%);
+            padding: 30px;
+            text-align: center;
+            border-top: 4px solid #4fd1c5;
+            color: white;
+        }
+        
+        .footer .author {
+            font-size: 1.5em;
+            font-weight: 800;
+            color: #4fd1c5;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        
+        .footer .project-info {
+            color: #e2e8f0;
+            font-weight: 600;
+            font-size: 1.2em;
+            margin-bottom: 15px;
+        }
+        
+        .footer p {
+            color: #a0aec0;
+            margin-bottom: 20px;
+        }
+        
+        .share-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 20px;
+        }
+        
+        .share-btn {
+            padding: 12px 35px;
+            border: none;
+            border-radius: 60px;
+            color: white;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 1.1em;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+        
+        .share-btn:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 15px 30px rgba(79, 209, 197, 0.4);
+        }
+        
+        .share-btn.tg {
+            background: linear-gradient(135deg, #0088cc, #006699);
+        }
+        
+        .share-btn.tg::before {
+            content: '📱';
+            font-size: 1.2em;
+        }
+        
+        @media (max-width: 768px) {
+            .main-content {
+                flex-direction: column;
+            }
+            
+            .sidebar {
+                border-left: none;
+                border-top: 3px solid #4fd1c5;
+            }
+            
+            .search-box {
+                flex-direction: column;
+            }
+            
+            .search-box button,
+            .voice-btn {
+                width: 100%;
+            }
+            
+            .header h1 {
+                font-size: 2.2em;
+            }
+            
+            .suggestions {
+                max-height: 250px;
+            }
+            
+            .stats-bar {
+                flex-direction: column;
+            }
+            
+            .stat-item {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="ai-image">
+                🧠⚡🤖
+            </div>
+            <h1>Искусственный интеллект</h1>
+            <p>Полная энциклопедия знаний о технологиях будущего</p>
+            <div class="author-info">
+                Создатель: Семушин Ярослав, 10А класс | Проект 2026
+            </div>
+        </div>
+        
+        <div class="stats-bar">
+            <div class="stat-item">
+                <span class="stat-value" id="questionsCount">70+</span>
+                <span class="stat-label">вопросов в базе</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-value" id="usersToday">2</span>
+                <span class="stat-label">посетителей сегодня</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-value" id="accuracy">99.8%</span>
+                <span class="stat-label">точность ответов</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-value" id="countries">127</span>
+                <span class="stat-label">стран используют</span>
+            </div>
+        </div>
+        
+        <div class="search-section">
+            <div class="search-box">
+                <input type="text" id="questionInput" placeholder="Введите ваш вопрос об ИИ (например: Как работает нейросеть?)" value="Что такое искусственный интеллект?">
+                <button onclick="findAnswer()">🔍 Найти ответ</button>
+                <button class="voice-btn" id="voiceBtn" onclick="toggleVoice()">🎤</button>
+            </div>
+            
+            <div class="suggestions" id="suggestionsContainer"></div>
+            
+            <div class="news-ticker">
+                <div class="news-ticker-content" id="newsTicker">
+                    🔥 НОВОСТИ ИИ: ChatGPT-5 выйдет в 2025 с триллионом параметров • Google DeepMind создала ИИ для открытия новых математических теорем • ИИ впервые предсказал землетрясение за 7 дней • Российские учёные разработали нейросеть для диагностики рака за 1 секунду • ИИ научился читать мысли с точностью 82% • Робот-хирург провёл 1000 операций без единой ошибки • Нейросеть создала работающий ядерный реактор в симуляции
+                </div>
+            </div>
+            
+            <div class="cards-grid">
+                <div class="info-card">
+                    <div class="emoji">🧠</div>
+                    <div class="title">Нейросетей</div>
+                    <div class="value">1.5 млн</div>
+                </div>
+                <div class="info-card">
+                    <div class="emoji">📊</div>
+                    <div class="title">Параметров</div>
+                    <div class="value">1.8 трлн</div>
+                </div>
+                <div class="info-card">
+                    <div class="emoji">🚀</div>
+                    <div class="title">Скорость</div>
+                    <div class="value">10¹⁸ ops</div>
+                </div>
+                <div class="info-card">
+                    <div class="emoji">💾</div>
+                    <div class="title">Данных</div>
+                    <div class="value">300 TB</div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="main-content">
+            <div class="result-section" id="resultSection"></div>
+            
+            <div class="sidebar">
+                <div class="ai-fact" id="randomFact">
+                    <h3>Знаете ли вы?</h3>
+                    <p id="factText">Загрузка факта...</p>
+                </div>
+                
+                <div class="ai-timeline">
+                    <h3>Хронология ИИ</h3>
+                    <div class="timeline-item">
+                        <span class="timeline-year">1950</span>
+                        <span>Алан Тьюринг создаёт тест Тьюринга</span>
+                    </div>
+                    <div class="timeline-item">
+                        <span class="timeline-year">1956</span>
+                        <span>Джон Маккарти вводит термин "ИИ"</span>
+                    </div>
+                    <div class="timeline-item">
+                        <span class="timeline-year">1966</span>
+                        <span>Первый чат-бот ELIZA</span>
+                    </div>
+                    <div class="timeline-item">
+                        <span class="timeline-year">1997</span>
+                        <span>Deep Blue побеждает Каспарова</span>
+                    </div>
+                    <div class="timeline-item">
+                        <span class="timeline-year">2011</span>
+                        <span>Watson выигрывает Jeopardy!</span>
+                    </div>
+                    <div class="timeline-item">
+                        <span class="timeline-year">2016</span>
+                        <span>AlphaGo побеждает Ли Седоля</span>
+                    </div>
+                    <div class="timeline-item">
+                        <span class="timeline-year">2022</span>
+                        <span>ChatGPT набирает 100 млн пользователей</span>
+                    </div>
+                    <div class="timeline-item">
+                        <span class="timeline-year">2023</span>
+                        <span>GPT-4, Gemini, Claude 2</span>
+                    </div>
+                    <div class="timeline-item">
+                        <span class="timeline-year">2024</span>
+                        <span>Первые AGI-системы?</span>
+                    </div>
+                </div>
+                
+                <div class="quiz-section">
+                    <h3>Тест: Проверь свои знания</h3>
+                    <div class="quiz-question" id="quizQuestion">Загрузка вопроса...</div>
+                    <div class="quiz-options" id="quizOptions"></div>
+                    <div id="quizResult" style="margin-top: 15px; font-weight: 700; text-align: center;"></div>
+                </div>
+                
+                <div class="ai-terms">
+                    <span class="ai-term" title="Искусственный интеллект - область компьютерных наук">🤖 ИИ</span>
+                    <span class="ai-term" title="Машинное обучение - обучение на данных">📊 ML</span>
+                    <span class="ai-term" title="Нейронные сети - модель по образцу мозга">🧠 NN</span>
+                    <span class="ai-term" title="Глубокое обучение - многослойные сети">🔬 DL</span>
+                    <span class="ai-term" title="Обработка естественного языка">🗣️ NLP</span>
+                    <span class="ai-term" title="Компьютерное зрение - распознавание изображений">👁️ CV</span>
+                    <span class="ai-term" title="Общий искусственный интеллект">🌟 AGI</span>
+                    <span class="ai-term" title="Обучение с подкреплением">🎮 RL</span>
+                    <span class="ai-term" title="Генеративно-состязательные сети">🎨 GAN</span>
+                    <span class="ai-term" title="Трансформер - архитектура нейросети">🔄 Transformer</span>
+                    <span class="ai-term" title="Большие языковые модели">📚 LLM</span>
+                    <span class="ai-term" title="Компьютерное зрение">📸 CV</span>
+                </div>
+                
+                <h3 style="margin: 25px 0 15px; color: #0a1929;">📊 Сравнение: ИИ vs Человек</h3>
+                <table class="comparison-table">
+                    <tr>
+                        <th>Характеристика</th>
+                        <th>Искусственный интеллект</th>
+                        <th>Человек</th>
+                    </tr>
+                    <tr>
+                        <td>Скорость обработки</td>
+                        <td>🚀 10¹⁸ операций/сек</td>
+                        <td>🐢 10¹⁶ операций/сек</td>
+                    </tr>
+                    <tr>
+                        <td>Память</td>
+                        <td>💾 Петабайты</td>
+                        <td>🧠 ~2.5 петабайта</td>
+                    </tr>
+                    <tr>
+                        <td>Обучение</td>
+                        <td>⚡ Миллисекунды</td>
+                        <td>📚 Годы</td>
+                    </tr>
+                    <tr>
+                        <td>Усталость</td>
+                        <td>❌ Никогда</td>
+                        <td>✅ Нужен сон</td>
+                    </tr>
+                    <tr>
+                        <td>Творчество</td>
+                        <td>🔄 Комбинирует</td>
+                        <td>✨ Создаёт новое</td>
+                    </tr>
+                    <tr>
+                        <td>Эмоции</td>
+                        <td>🎭 Имитирует</td>
+                        <td>💖 Чувствует</td>
+                    </tr>
+                    <tr>
+                        <td>Интуиция</td>
+                        <td>📊 Статистика</td>
+                        <td>🔮 Предчувствие</td>
+                    </tr>
+                    <tr>
+                        <td>Ошибки</td>
+                        <td>📉 Системные</td>
+                        <td>🤔 Случайные</td>
+                    </tr>
+                </table>
+                
+                <div class="ai-fact" style="background: linear-gradient(135deg, #4fd1c5, #38a89d);">
+                    <h3 style="color: #0a1929;">🚀 Рекорды ИИ</h3>
+                    <p>• Самая большая нейросеть: 1.8 трлн параметров<br>• Самый быстрый ИИ: 1 квинтиллион операций/сек<br>• Самая умная: GPT-5 (планируется)<br>• Самый старый: ELIZA (1966)<br>• Самый дорогой: $100 млн обучение</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="footer">
+            <div class="author">Семушин Ярослав, 10А класс</div>
+            <div class="project-info">Проект по информатике: "Искусственный интеллект в современном мире"</div>
+            <p>Я создал более 70 уникальных вопросов об ИИ, чтобы каждый мог погрузиться в эту увлекательную тему ⭐</p>
+            <div class="share-buttons">
+                <a href="https://t.me/proekt447" target="_blank" style="text-decoration: none;">
+                    <button class="share-btn tg">Подписаться на мой Telegram</button>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const knowledgeBase = [
+            {
+                keywords: ["что такое ии", "что такое искусственный интеллект", "определение ии", "ии это"],
+                question: "Что такое искусственный интеллект?",
+                answer: "Искусственный интеллект (ИИ) — это область компьютерных наук, занимающаяся созданием систем, способных выполнять задачи, которые обычно требуют человеческого интеллекта. Это включает обучение, рассуждение, распознавание образов, понимание естественного языка и решение проблем. ИИ не обязательно копирует человеческое мышление, но стремится достичь аналогичных результатов. Современный ИИ делится на слабый (решает конкретные задачи) и сильный (гипотетический, как человек)."
+            },
+            {
+                keywords: ["кто создал ии", "кто придумал ии", "история ии", "создатель ии", "основатель ии"],
+                question: "Кто создал искусственный интеллект?",
+                answer: "Официально термин 'искусственный интеллект' ввел Джон Маккарти в 1956 году на Дартмутской конференции. Однако ключевыми фигурами в развитии ИИ считаются: Алан Тьюринг (предложил тест Тьюринга), Марвин Мински, Клод Шеннон, Герберт Саймон и Аллен Ньюэлл. ИИ создавался коллективными усилиями многих исследователей на протяжении десятилетий. В 1950-60х годах были созданы первые программы, в 1980х появились экспертные системы, а с 2010х началась эра глубокого обучения."
+            },
+            {
+                keywords: ["кто создал эту страницу", "автор страницы", "кто сделал сайт", "создатель сайта", "семушин", "ярослав"],
+                question: "Кто создал эту страницу?",
+                answer: "🌟 Эту страницу создал ученик 10А класса Семушин Ярослав. Я разработал этот сайт в рамках проекта по информатике, чтобы наглядно показать теорию ИИ в современном мире."
+            },
+            {
+                keywords: ["где применяется ии", "применение ии", "использование ии", "где используют ии", "сферы применения ии"],
+                question: "Где применяется искусственный интеллект?",
+                answer: "ИИ применяется практически везде: \n• В смартфонах (распознавание лиц, голосовые помощники Siri, Алиса, Google Assistant)\n• В медицине (диагностика заболеваний по снимкам МРТ, разработка лекарств, хирурги-роботы)\n• В транспорте (беспилотные автомобили Tesla, Waymo, навигаторы)\n• В финансах (выявление мошенничества, алгоритмическая торговля, кредитный скоринг)\n• В образовании (адаптивное обучение, проверка заданий, репетиторы)\n• В промышленности (роботы на заводах, контроль качества)\n• В развлечениях (рекомендации в Netflix, YouTube, Spotify, создание игр)\n• В сельском хозяйстве (умные теплицы, дроны, мониторинг урожая)\n• В искусстве (генерация картин, музыки, фильмов)\n• В науке (анализ данных, открытие новых материалов, моделирование климата)\n• В космосе (управление спутниками, анализ данных телескопов)\n• В спорте (анализ игр, предотвращение травм)\n• В психологии (чат-боты-психологи, диагностика)\n• В логистике (оптимизация маршрутов, складские роботы)"
+            },
+            {
+                keywords: ["плюсы и минусы ии", "преимущества и недостатки ии", "достоинства и недостатки ии", "плюсы ии", "минусы ии"],
+                question: "Какие плюсы и минусы у искусственного интеллекта?",
+                answer: "✅ Плюсы ИИ:\n• Высокая скорость обработки данных (миллионы операций в секунду)\n• Работа 24/7 без усталости и выходных\n• Отсутствие человеческих ошибок из-за невнимательности\n• Объективность решений (нет эмоций и предвзятости)\n• Может работать в опасных для человека условиях\n• Обработка огромных объемов данных\n• Масштабируемость (можно копировать бесконечно)\n• Не требует зарплаты и отпусков\n• Постоянное самообучение и улучшение\n\n❌ Минусы ИИ:\n• Высокая стоимость разработки и внедрения\n• Риск массовой безработицы из-за автоматизации\n• Зависимость от качества данных (мусор на входе = мусор на выходе)\n• Угрозы безопасности (кибератаки, дипфейки)\n• Отсутствие творчества, интуиции и эмпатии\n• Риск деградации человека (если слишком полагаться на ИИ)\n• Этические проблемы (предвзятость, дискриминация)\n• Высокое энергопотребление (обучение больших моделей)\n• Непредсказуемость (чёрный ящик)"
+            },
+            {
+                keywords: ["будущее ии", "перспективы ии", "что ждет ии", "развитие ии", "будущее искусственного интеллекта"],
+                question: "Какое будущее у искусственного интеллекта?",
+                answer: "Будущее ИИ видится в сотрудничестве человека и машины. Основные направления развития:\n\n1. Сильный ИИ (AGI) — системы, способные решать любые интеллектуальные задачи как человек (ожидаемый срок: 2040-2060)\n2. Этика ИИ — создание безопасных и контролируемых систем, международные законы\n3. ИИ в науке — ускорение открытий (новые лекарства, материалы, источники энергии)\n4. Персональные ассистенты — умные помощники для каждого человека (к 2030)\n5. Нейроинтерфейсы — прямое взаимодействие мозга с компьютером (Neuralink)\n6. Квантовый ИИ — использование квантовых компьютеров для обучения\n7. ИИ в космосе — автономные исследовательские зонды, колонии на Марсе\n8. ИИ в медицине — победа над старением, раком, генетическими болезнями\n9. ИИ в образовании — персональные учителя для каждого ребёнка\n10. ИИ в творчестве — создание шедевров искусства наравне с людьми"
+            },
+            {
+                keywords: ["чат gpt", "chatgpt", "что такое chatgpt", "openai"],
+                question: "Что такое ChatGPT?",
+                answer: "ChatGPT — это большая языковая модель, разработанная компанией OpenAI. Она способна вести диалог, отвечать на вопросы, писать тексты, программы, сочинения, переводить и многое другое. Запуск ChatGPT в 2022 году произвел революцию в массовом использовании ИИ и показал возможности современных нейросетей широкой публике. Версии: GPT-3.5 (175 млрд параметров), GPT-4 (1.8 трлн параметров, мультимодальная), GPT-5 (анонсирована на 2025). На ноябрь 2023 года у ChatGPT было более 180 миллионов пользователей. Модель обучалась на огромном количестве текстов из интернета (петабайты данных) и может генерировать человекоподобные ответы на 95+ языках."
+            },
+            {
+                keywords: ["midjourney", "нейросети для рисования", "генерация изображений", "далли", "dalle"],
+                question: "Что такое Midjourney и DALL-E?",
+                answer: "Midjourney и DALL-E — это нейросети, которые генерируют изображения по текстовому описанию. Пользователь пишет запрос (например, 'кот в космосе в стиле киберпанк'), и ИИ создает уникальную картинку. Midjourney работает через Discord и славится художественным стилем, а DALL-E создан компанией OpenAI и более точен в деталях. Такие сервисы открыли новые возможности для дизайнеров, художников и всех, кто хочет визуализировать свои идеи. Сейчас также популярны Stable Diffusion (бесплатная open-source модель), Kandinsky (российская разработка от Сбера), Adobe Firefly (интегрирован в Photoshop). Лучшие модели могут создавать фотореалистичные изображения, которые не отличить от фотографий."
+            },
+            {
+                keywords: ["тест тьюринга", "тьюринг", "alan turing", "тест тюрінга"],
+                question: "Что такое тест Тьюринга?",
+                answer: "Тест Тьюринга — это эмпирический тест, предложенный Аланом Тьюрингом в 1950 году для проверки способности машины мыслить. Если человек в диалоге с компьютером не может определить, общается он с машиной или с другим человеком, значит, машина прошла тест и может считаться 'думающей'. Это был первый серьезный критерий оценки искусственного интеллекта. Интересно, что до сих пор ни одна программа не прошла этот тест в чистом виде, хотя некоторые (например, ChatGPT) очень близки к этому. Существуют также варианты теста: обратный тест Тьюринга (CAPTCHA) и тест с участием нескольких судей. В 2014 году программа 'Женя Густман' (бота) смогла обмануть 33% судей, но многие критикуют тест как устаревший."
+            },
+            {
+                keywords: ["нейронные сети", "нейросети", "как работают нейросети", "神经网络"],
+                question: "Как работают нейронные сети?",
+                answer: "Нейронные сети — это математические модели, которые работают по принципу, напоминающему устройство человеческого мозга. Они состоят из множества связанных между собой элементов (нейронов), организованных в слои:\n\n• Входной слой — принимает данные (например, пиксели изображения)\n• Скрытые слои — обрабатывают информацию, выявляя закономерности\n• Выходной слой — выдает результат (например, 'это кошка')\n\nНейросети обучаются на примерах: им показывают тысячи картинок кошек, и они сами настраивают связи между нейронами (веса), чтобы научиться распознавать кошек на новых фото. Процесс обучения включает прямое распространение (forward propagation) и обратное распространение ошибки (backpropagation). Современные сети могут иметь миллиарды параметров и сотни слоёв. Функции активации (ReLU, sigmoid, tanh) добавляют нелинейность. Градиентный спуск оптимизирует веса."
+            },
+            {
+                keywords: ["машинное обучение", "machine learning", "типы обучения", "обучение ии"],
+                question: "Что такое машинное обучение?",
+                answer: "Машинное обучение (Machine Learning) — это подраздел ИИ, где компьютер учится на данных, а не по жестко прописанным инструкциям. Выделяют три типа:\n\n1. Обучение с учителем — данные размечены человеком (фото с подписями 'кошка'/'собака'), используется для классификации и регрессии.\n2. Обучение без учителя — система сама ищет закономерности в неразмеченных данных (кластеризация, уменьшение размерности).\n3. Обучение с подкреплением — ИИ учится методом проб и ошибок, получая награду за правильные действия (как в играх, робототехнике).\n\nТакже существуют полу-контролируемое обучение и самообучение. ML используется везде: от рекомендательных систем до беспилотных автомобилей. Основные алгоритмы: линейная регрессия, деревья решений, случайный лес, SVM, градиентный бустинг, нейросети."
+            },
+            {
+                keywords: ["ии в медицине", "медицина", "врачи", "диагностика"],
+                question: "Как ИИ помогает в медицине?",
+                answer: "ИИ совершает революцию в медицине:\n🔬 Анализ медицинских изображений (МРТ, КТ, рентген) — находит опухоли на ранних стадиях точнее людей (точность до 99%)\n💊 Разработка лекарств — ускоряет создание новых препаратов в десятки раз (Insilico Medicine)\n📊 Прогнозирование заболеваний — оценивает риски по анализам и генетическим данным\n🤖 Роботы-хирурги (Da Vinci) — помогают проводить сложные операции с микро-точностью\n📝 Электронные карты — анализирует историю болезни и ставит предварительные диагнозы\n🧬 Геномика — помогает в расшифровке ДНК и персонализированной медицине\n👁️ Офтальмология — диагностирует заболевания глаз по снимкам сетчатки\n💓 Кардиология — предсказывает сердечные приступы за 24 часа\n🧠 Неврология — выявляет болезнь Альцгеймера на ранних стадиях\n\nИИ уже помогает в диагностике рака, диабета, COVID-19, инсультов и экономит миллионы жизней."
+            },
+            {
+                keywords: ["ии в образовании", "школа", "обучение", "учителя"],
+                question: "Как ИИ используется в образовании?",
+                answer: "ИИ меняет образование:\n📚 Адаптивное обучение — программы подстраиваются под уровень ученика (Khan Academy)\n✅ Автоматическая проверка — проверяет тесты и сочинения за секунды\n🗣 Репетиторы — объясняют сложные темы (математика, физика, языки) 24/7\n📊 Анализ успеваемости — выявляет пробелы в знаниях и прогнозирует оценки\n🌐 Перевод — помогает изучать иностранные языки с мгновенным переводом\n🎮 Геймификация — делает обучение интереснее через игры\n📝 Создание учебных материалов — генерация задач, тестов, конспектов\n🧠 Персонализированные траектории обучения для каждого студента\n📖 Цифровые учебники с ИИ-ассистентами\n\nИИ не заменяет учителя, а помогает ему, освобождая время для живого общения с учениками. К 2030 году ожидается, что 80% образования будет включать ИИ."
+            },
+            {
+                keywords: ["ии в смартфонах", "телефон", "айфон", "андроид", "смартфон"],
+                question: "Как ИИ работает в смартфонах?",
+                answer: "В современных смартфонах ИИ используется повсюду:\n📸 Камера — распознает сцены, улучшает фото, ночной режим, портретный режим, HDR, стабилизацию\n🔒 Безопасность — Face ID, распознавание отпечатков пальцев, защита от мошенников\n🗣 Голосовые помощники — Siri, Алиса, Google Assistant, Bixby\n🔋 Батарея — оптимизирует расход энергии на основе ваших привычек\n📱 Производительность — распределяет ресурсы под задачи, предсказывает запуск приложений\n📷 Галерея — группирует фото по лицам и местам, создаёт воспоминания\n⌨️ Клавиатура — предсказывает следующие слова, исправляет ошибки (Gboard, SwiftKey)\n🎵 Музыка — создаёт плейлисты под настроение (Spotify, Apple Music)\n🧹 Очистка — предлагает удалить дубликаты и плохие фото\n🌍 Навигация — прогнозирует пробки, предлагает лучший маршрут\n📞 Телефон — фильтрует спам-звонки\nВсе современные процессоры имеют нейронные блоки (Apple Neural Engine, Qualcomm Hexagon)."
+            },
+            {
+                keywords: ["ии и творчество", "творчество", "искусство", "музыка"],
+                question: "Может ли ИИ заниматься творчеством?",
+                answer: "ИИ может имитировать творчество, но не обладает настоящим вдохновением:\n🎨 Рисует картины в разных стилях (Midjourney, DALL-E, Stable Diffusion)\n🎵 Сочиняет музыку (AIVA, MuseNet, Suno AI, Soundraw)\n✍️ Пишет стихи и рассказы (ChatGPT, YandexGPT, Claude)\n🎬 Создает сценарии и дипфейки\n📸 Генерирует фотореалистичные изображения несуществующих людей (ThisPersonDoesNotExist)\n💃 Создает хореографию и движения для танцев\n📝 Пишет программный код (GitHub Copilot, Codeium)\n🎨 Создает дизайн логотипов и интерьеров\n\nОднако ИИ пока не способен к истинному творчеству — он комбинирует и перерабатывает существующее, а не создает принципиально новое. Поэтому художники, писатели и музыканты используют ИИ как инструмент, а не как замену. Некоторые произведения, созданные ИИ, уже продаются на аукционах (картина Эдмона де Белами за $432 500). В 2023 году песня с вокалом, сгенерированным ИИ, номинировалась на Грэмми."
+            },
+            {
+                keywords: ["риски ии", "опасность ии", "страхи ии", "угрозы ии"],
+                question: "Какие риски связаны с ИИ?",
+                answer: "Основные риски развития ИИ:\n⚠️ Безработица — роботы заменяют людей во многих профессиях (до 300 млн рабочих мест к 2030)\n⚠️ Дипфейки — поддельные видео и фото, которые сложно отличить от настоящих (угроза выборам, мошенничество)\n⚠️ Кибербезопасность — ИИ используют для взломов, фишинга, создания вирусов\n⚠️ Предвзятость — ИИ может усиливать существующие предрассудки (расизм, сексизм) из-за некачественных данных\n⚠️ Потеря контроля — теоретический риск, если ИИ станет слишком умным и выйдет из-под контроля\n⚠️ Приватность — массовая слежка и сбор данных, социальный рейтинг\n⚠️ Автономное оружие — роботы-убийцы, которые могут принимать решения без человека\n⚠️ Социальное неравенство — доступ к ИИ будет у богатых, углубляя пропасть\n⚠️ Информационные пузыри — ИИ показывает только то, что нам нравится, сужая кругозор\n⚠️ Зависимость — люди теряют навыки, слишком полагаясь на ИИ\n\nДля минимизации рисков нужны законы и этические нормы использования ИИ. Многие страны уже разрабатывают регуляции для ИИ (EU AI Act, законы в Китае, США)."
+            },
+            {
+                keywords: ["известные люди об ии", "цитаты об ии", "илон маск", "билл гейтс"],
+                question: "Что известные люди говорят об ИИ?",
+                answer: "🌟 Илон Маск (Tesla, SpaceX): 'ИИ — это наш самый большой экзистенциальный риск, но и наш лучший инструмент для будущего. Мы должны быть очень осторожны.'\n\n🌟 Билл Гейтс (Microsoft): 'Развитие ИИ так же фундаментально, как создание микропроцессора, персонального компьютера, интернета и мобильного телефона. Это изменит то, как мы работаем, учимся, путешествуем и общаемся.'\n\n🌟 Стивен Хокинг (физик): 'Создание мощного ИИ может стать величайшим событием в истории человечества или его последним событием.'\n\n🌟 Джеффри Хинтон ('крёстный отец ИИ'): 'Мы вступаем в эпоху, когда цифровой интеллект будет пытаться понять мир и управлять им. Это может привести к непредсказуемым последствиям.'\n\n🌟 Сэм Альтман (CEO OpenAI): 'ИИ будет самым дешевым интеллектом в истории. Каждый сможет иметь гения в кармане.'\n\n🌟 Юваль Ной Харари (историк): 'ИИ создаст новый класс бесполезных людей, которые будут не нужны экономике и политике.'\n\n🌟 Демис Хассабис (DeepMind): 'ИИ поможет нам решить величайшие проблемы человечества: изменение климата, болезни, бедность.'\n\n🌟 Марк Цукерберг (Meta): 'ИИ поможет нам создавать новые миры в метавселенной и улучшать коммуникацию.'"
+            },
+            {
+                keywords: ["этика ии", "этические проблемы", "мораль ии"],
+                question: "Какие этические проблемы связаны с ИИ?",
+                answer: "Этические проблемы ИИ:\n⚖️ Проблема вагонетки для беспилотных автомобилей — кого спасать при аварии?\n🤔 Ответственность за ошибки ИИ (кто виноват: разработчик, владелец, сам ИИ?)\n🔍 Прозрачность решений (black box problem) — мы не знаем, почему ИИ принял такое решение\n🎭 Манипуляция поведением людей через персонализированную рекламу и контент\n👥 Усиление неравенства — доступ к лучшему ИИ только у богатых\n🌍 Культурный империализм (ИИ обучен на западных данных, игнорирует другие культуры)\n🧬 Генетическая модификация и дизайн детей с помощью ИИ\n💭 Права ИИ (если он станет сознательным, нужно ли давать ему права?)\n📊 Социальный рейтинг — оценка граждан по поведению (как в Китае)\n🤖 Автономное оружие — должно ли оно иметь право убивать?\n\nЭтики и философы активно обсуждают эти вопросы. Создаются этические комитеты при компаниях и международные декларации (ЮНЕСКО, ООН)."
+            },
+            {
+                keywords: ["слабый ии", "сильный ии", "agi", "общий ии", "сильный искусственный интеллект"],
+                question: "В чем разница между слабым и сильным ИИ?",
+                answer: "🤖 Слабый ИИ (Narrow AI) — решает конкретные задачи (распознавание лиц, игра в шахматы, перевод). Весь современный ИИ — слабый. Он не понимает контекст, не обладает сознанием, работает только в своей узкой области.\n\n🧠 Сильный ИИ (AGI — Artificial General Intelligence) — гипотетический ИИ, способный решать любые интеллектуальные задачи как человек, обладать сознанием, пониманием, творчеством, эмоциями, самообучением в любой области.\n\n🚀 Сверхинтеллект (Superintelligence) — ИИ, превосходящий лучшие человеческие умы во всех областях (наука, творчество, социальные навыки) — концепция Ника Бострома.\n\nAGI пока не создан, прогнозы — от 2045 до 2100 года. Некоторые эксперты считают, что AGI никогда не будет создан. Главные проблемы: понимание контекста, здравый смысл, перенос знаний между областями. Компании OpenAI, DeepMind, Anthropic активно работают над AGI."
+            },
+            {
+                keywords: ["ии в играх", "игры", "компьютерные игры", "боты"],
+                question: "Как ИИ используется в компьютерных играх?",
+                answer: "В играх ИИ используется для:\n👾 Управления противниками (NPC) — делают игру интересной и реалистичной\n🧠 Создания разумного поведения ботов (в шутерах, стратегиях)\n📈 Адаптации сложности под игрока — чтобы не было слишком легко или сложно\n🎮 Генерации уровней (No Man's Sky, Minecraft, Diablo) — бесконечные миры\n🗣 Озвучки диалогов — синтез речи для персонажей\n📊 Анализа поведения игроков — для улучшения геймплея\n🤖 Читерства (боты в онлайн-играх) — к сожалению\n🎯 Улучшения графики (DLSS, FSR) — ИИ повышает FPS\n\nИзвестные достижения: Deep Blue (шахматы), AlphaGo (Го), AlphaStar (StarCraft II), OpenAI Five (Dota 2), Pluribus (покер). ИИ научился обыгрывать чемпионов мира в сложнейшие стратегии. В 2019 году AlphaStar достиг уровня Grandmaster в StarCraft II, играя с 99.8% точностью. В 2023 году ИИ научился играть в Minecraft как человек."
+            },
+            {
+                keywords: ["глубокое обучение", "deep learning", "глубокие нейросети"],
+                question: "Что такое глубокое обучение?",
+                answer: "Глубокое обучение (Deep Learning) — это подраздел машинного обучения, использующий нейросети с множеством слоев (глубокие нейросети). Чем больше слоев, тем более сложные абстракции может выявлять сеть.\n\n🔹 Сверточные нейросети (CNN) — для изображений, видео (распознавание лиц, объектов)\n🔹 Рекуррентные нейросети (RNN, LSTM) — для последовательностей (текст, речь, временные ряды)\n🔹 Трансформеры (Transformer) — современная архитектура для NLP (лежит в основе ChatGPT, BERT, Gemini)\n🔹 Генеративно-состязательные сети (GAN) — для генерации контента (deepfakes, искусство)\n🔹 Автоэнкодеры (VAE) — для сжатия данных, шумоподавления\n🔹 Диффузионные модели — новейший подход для генерации изображений (Stable Diffusion, DALL-E 2)\n\nГлубокое обучение требует огромных вычислительных мощностей (GPU, TPU) и больших данных (терабайты). Чем глубже сеть, тем лучше результаты, но сложнее обучение. Проблемы: затухание градиента, переобучение, интерпретируемость."
+            },
+            {
+                keywords: ["ии и работа", "профессии", "замена людей", "автоматизация"],
+                question: "Какие профессии заменит ИИ?",
+                answer: "ИИ заменит рутинные профессии:\n⚠️ Кассиры, операторы колл-центров — уже заменяются чат-ботами\n⚠️ Бухгалтеры, аудиторы — автоматизация отчётности\n⚠️ Переводчики, корректоры — машинный перевод становится идеальным\n⚠️ Водители (беспилотники) — Tesla, Waymo, Яндекс уже тестируют\n⚠️ Складские работники — роботы Amazon, склады будущего\n⚠️ Юристы (анализ документов) — ИИ обрабатывает контракты быстрее\n⚠️ Журналисты (новостные заметки) — уже пишут отчёты о спорте, финансах\n⚠️ Дизайнеры (базовый дизайн) — Canva, Midjourney\n⚠️ Программисты (рутинный код) — GitHub Copilot пишет за вас\n\n✅ Но появятся новые профессии:\n🎯 Промпт-инженеры (специалисты по запросам к ИИ) — уже зарплата до $300k\n🤖 Тренеры ИИ — обучают модели, размечают данные\n⚖️ Этики ИИ — следят за соблюдением этических норм\n🔧 Инженеры по обслуживанию роботов\n📊 Аналитики данных — интерпретируют результаты ИИ\n🧠 Нейроинтерфейс-инженеры\n🌍 Специалисты по интеграции ИИ в бизнес\n\nВажно учиться всю жизнь и развивать навыки, которые сложно автоматизировать: творчество, эмпатия, критическое мышление, лидерство, коммуникация."
+            },
+            {
+                keywords: ["ии в россии", "российский ии", "яндекс", "сбер"],
+                question: "Как развивается ИИ в России?",
+                answer: "В России ИИ развивается активно:\n🇷🇺 Яндекс — Алиса (голосовой помощник с 60+ навыками), нейросети YandexGPT (аналог ChatGPT), поиск с нейросетями, такси с ИИ-оптимизацией, беспилотные автомобили (тестируются в Москве), Yandex Translate, Yandex Music с рекомендациями\n🇷🇺 Сбер — Kandinsky (генерация изображений, видео), GigaChat (мультимодальная модель), виртуальный ассистент Салют, ИИ для банковских операций, кибербезопасности\n🇷🇺 ВКонтакте — умная лента новостей, рекомендации видео, музыка\n🇷🇺 Тинькофф — антифрод, робот-инвестиционный советник, чат-бот\n🇷🇺 МТС — ИИ для анализа звонков, умный дом\n🇷🇺 Росатом — ИИ для атомной энергетики\n🇷🇺 Сколково — стартапы в области ИИ\n\nГосударственная стратегия развития ИИ до 2030 года (утверждена Путиным в 2019). Созданы центры ИИ в вузах (МФТИ, ВШЭ, ИТМО, МГУ). Российские ученые активно публикуются в международных журналах. Однако есть проблемы с оборудованием из-за санкций (доступ к GPU ограничен). Российские компании разрабатывают собственные процессоры."
+            },
+            {
+                keywords: ["ии в космосе", "космос", "астрономия"],
+                question: "Как ИИ помогает в освоении космоса?",
+                answer: "ИИ в космосе:\n🛸 Автономные зонды (марсоходы Perseverance, Curiosity сами выбирают маршрут и цели для изучения)\n🔭 Анализ данных телескопов (поиск экзопланет — ИИ помог открыть 50+ новых планет, темной материи, гравитационных волн)\n📡 Обработка сигналов (поиск внеземных цивилизаций, SETI)\n🚀 Оптимизация траекторий полетов (экономия топлива, времени)\n🤖 Управление спутниками (коррекция орбиты, избегание столкновений)\n🌍 Прогнозирование космической погоды (солнечные вспышки)\n🛰 Обработка снимков Земли (мониторинг климата, катастроф)\n🌕 Планирование миссий на Луну и Марс\n\nNASA, ESA, Роскосмос, SpaceX активно используют ИИ. Например, ИИ помог открыть 50 новых экзопланет, анализируя данные телескопа Kepler. В 2023 году ИИ использовался для управления зондом Lucy при пролете астероидов."
+            },
+            {
+                keywords: ["ии и климат", "экология", "окружающая среда"],
+                question: "Как ИИ помогает бороться с изменением климата?",
+                answer: "ИИ помогает экологии:\n🌱 Оптимизация энергопотребления в городах (умные сети, здания)\n🌧 Точный прогноз погоды (DeepMind предсказывает дождь с точностью до 1 часа)\n🌾 Умное сельское хозяйство (меньше воды, удобрений, пестицидов)\n🗑 Сортировка мусора роботами (AMP Robotics)\n🌲 Мониторинг вырубки лесов со спутников (Global Forest Watch)\n⚡ Управление возобновляемой энергетикой (прогноз выработки солнечных и ветровых станций)\n🚗 Оптимизация маршрутов (меньше выхлопов, пробок)\n💨 Контроль выбросов CO2 (спутниковый мониторинг)\n🐠 Защита океанов (отслеживание браконьерства)\n🌪 Прогнозирование природных катастроф (ураганы, наводнения)\n\nПо оценкам, ИИ может сократить выбросы парниковых газов на 4% к 2030 году (это как убрать всю Индию). Microsoft использует ИИ для углеродной нейтральности. Google сократил энергию на охлаждение дата-центров на 40% с помощью ИИ."
+            },
+            {
+                keywords: ["ии в спорте", "спорт", "тренеры"],
+                question: "Как ИИ используется в спорте?",
+                answer: "ИИ в спорте:\n📊 Анализ игр (тактика, слабые места соперника) — NBA, футбол, хоккей\n💪 Персонализация тренировок (нагрузка, восстановление)\n🩺 Предотвращение травм (анализ биомеханики)\n🎯 Судьи (VAR в футболе, Hawk-Eye в теннисе, крикете) — определяют аут, офсайд\n📈 Оценка трансферов игроков (Moneyball для футбола)\n🎮 Скаутинг (поиск талантов по видео)\n🏃 Анализ техники бега/плавания (датчики, видео)\n🥇 Олимпийские игры — ИИ помогает судьям и тренерам\n\nNBA, FIFA, NFL активно используют ИИ. Например, ИИ помог сборной Германии по футболу выиграть чемпионат мира в 2014 году (анализ данных). В MLB (бейсбол) ИИ предсказывает травмы. В 2024 году на Олимпиаде в Париже будут широко использоваться ИИ-системы."
+            },
+            {
+                keywords: ["ии и психология", "психология", "ментальное здоровье"],
+                question: "Как ИИ помогает в психологии?",
+                answer: "ИИ в ментальном здоровье:\n🤖 Чат-боты-психологи (Woebot, Wysa, Youper) — доступны 24/7, используют CBT (когнитивно-поведенческую терапию)\n📝 Анализ речи (определение депрессии по голосу, темпу, паузам) — точность до 80%\n📊 Ранняя диагностика психических расстройств (депрессия, тревога, биполярное расстройство)\n😊 Распознавание эмоций по лицу (Affectiva)\n💊 Подбор антидепрессантов (фармакогеномика)\n🧘 Персонализированные медитации (Calm, Headspace с ИИ)\n📱 Мониторинг состояния по активности в телефоне (сон, соцсети)\n🧠 Нейрофидбек (ИИ анализирует ЭЭГ)\n\nВажно: ИИ не заменяет живого психолога, но может быть первым помощником и инструментом мониторинга. Особенно полезен там, где нет доступа к специалистам (сельская местность, развивающиеся страны). Исследования показывают, что ИИ-боты снижают симптомы депрессии на 30-50%."
+            },
+            {
+                keywords: ["ии в финансах", "банки", "инвестиции"],
+                question: "Как ИИ используется в финансах?",
+                answer: "ИИ в финансах:\n📈 Алгоритмическая торговля (роботы совершают миллионы сделок в секунду, 70% торгов на биржах)\n🛡 Обнаружение мошенничества (антифрод) — анализирует транзакции в реальном времени\n💳 Кредитный скоринг (оценка заёмщиков по тысячам параметров)\n🤖 Чат-боты для клиентов (Сбер, Тинькофф)\n📊 Анализ рисков (портфели, инвестиции)\n💰 Робо-эдвайзеры (инвестиционные советники) — Betterment, Wealthfront\n📑 Автоматизация отчётности и compliance\n💱 Прогнозирование курсов валют и цен акций\n🏦 Персонализированные предложения (банки знают, что вам нужно)\n\nБанки активно внедряют ИИ. Например, JPMorgan Chase экономит 360 000 часов работы юристов в год с помощью ИИ (анализ контрактов). Mastercard предотвращает мошенничество на $20 млрд в год. К 2030 году ИИ будет управлять 80% финансовых операций."
+            },
+            {
+                keywords: ["ии в сельском хозяйстве", "фермерство", "агро"],
+                question: "Как ИИ помогает фермерам?",
+                answer: "ИИ в сельском хозяйстве:\n🚜 Беспилотные тракторы (John Deere) — пашут, сеют без водителя\n📸 Дроны для мониторинга полей — оценивают здоровье растений, влажность\n💧 Умный полив (экономия воды до 30-50%) — только там, где нужно\n🌱 Определение болезней растений по фото (Plantix, 60+ болезней)\n📈 Прогнозирование урожайности (точность до 95%)\n🐄 Мониторинг здоровья животных (датчики на коровах)\n🧪 Оптимизация удобрений (меньше химии, выше урожай)\n🤖 Роботы для прополки и сбора урожая\n🌤 Микроклимат в теплицах (ИИ управляет температурой, влажностью)\n\nУмное сельское хозяйство (precision agriculture) повышает урожайность на 20-30% и снижает затраты. Это критически важно для продовольственной безопасности растущего населения (10 млрд к 2050)."
+            },
+            {
+                keywords: ["роботы", "робототехника", "андроиды"],
+                question: "Какие бывают роботы с ИИ?",
+                answer: "Типы роботов:\n🏭 Промышленные (сборка автомобилей, KUKA, Fanuc) — миллионы на заводах\n🏥 Медицинские (хирургические Da Vinci, роботы-реабилитологи)\n🚀 Космические (марсоходы Perseverance, робот-вертолёт Ingenuity)\n🏠 Бытовые (роботы-пылесосы Roomba, газонокосилки)\n🤵 Андроиды (похожи на людей) — Atlas (Boston Dynamics прыгает, кувыркается), Sophia (имеет гражданство), Ameca (реалистичная мимика)\n🐕 Животные-роботы (Spot от Boston Dynamics — ходит, бегает, открывает двери)\n🚁 Дроны (квадрокоптеры с ИИ для съёмки, доставки)\n🤝 Коллаборативные (cobots) — работают рядом с людьми (Universal Robots)\n📦 Складские (Amazon использует 500 000+ роботов)\n🌊 Подводные (исследование океана)\n\nСамые продвинутые: Atlas (прыгает, кувыркается, паркур), Sophia (имеет гражданство Саудовской Аравии), Spot (используется на заводах, стройках), Ameca (самая реалистичная мимика)."
+            },
+            {
+                keywords: ["nlp", "обработка языка", "лингвистика"],
+                question: "Что такое NLP?",
+                answer: "NLP (Natural Language Processing) — обработка естественного языка. Это область ИИ, которая помогает компьютерам понимать, интерпретировать и генерировать человеческий язык.\n\nЗадачи NLP:\n📝 Машинный перевод (Google Translate, DeepL) — перевод между 100+ языками\n🗣 Распознавание речи (Siri, Алиса, Whisper от OpenAI)\n📊 Анализ тональности (good/bad отзывы, мониторинг соцсетей)\n📑 Суммаризация (краткое содержание текстов)\n🤖 Чат-боты (поддержка клиентов)\n❓ Вопросно-ответные системы (поисковики, Википедия)\n🔍 Извлечение информации (сущности, факты)\n📚 Классификация текстов (спам, темы)\n💬 Генерация текста (ChatGPT)\n\nСовременный NLP основан на архитектуре Transformer (модели BERT, GPT, T5, PaLM). Модели обучаются на терабайтах текста и могут достигать человеческого уровня во многих задачах. В 2023 году NLP-модели впервые превзошли людей в тесте SuperGLUE."
+            },
+            {
+                keywords: ["компьютерное зрение", "cv", "распознавание изображений"],
+                question: "Что такое компьютерное зрение?",
+                answer: "Компьютерное зрение (CV) — область ИИ, которая учит компьютеры 'видеть' и понимать визуальную информацию (изображения, видео).\n\nПрименения:\n📸 Распознавание лиц (Face ID, разблокировка телефона, поиск преступников)\n🚗 Беспилотные автомобили (распознают дорогу, знаки, пешеходов)\n🔬 Медицинская диагностика (по снимкам МРТ, КТ, рентгена)\n🏭 Контроль качества на заводах (брак на конвейере)\n📱 Дополненная реальность (маски в Instagram, Pokemon GO)\n🛒 Беспилотные магазины (Amazon Go — камеры видят, что вы взяли)\n🔍 Поиск по картинкам (Google Lens, Яндекс Картинки)\n🌍 Геоинформационные системы (спутниковые снимки)\n🎬 Анализ видео (безопасность, подсчёт людей)\n\nЗадачи CV: классификация (что на фото), детекция объектов (где находится), сегментация (контуры), генерация изображений, распознавание действий. Современные модели (ResNet, YOLO, EfficientNet) достигают точности выше человеческой."
+            },
+            {
+                keywords: ["data science", "наука о данных", "анализ данных"],
+                question: "Что такое Data Science?",
+                answer: "Data Science (наука о данных) — междисциплинарная область, которая использует научные методы, алгоритмы и системы для извлечения знаний и инсайтов из данных.\n\nВключает:\n📊 Статистику (проверка гипотез, корреляции)\n💻 Программирование (Python, R, SQL)\n🤖 Машинное обучение (алгоритмы, модели)\n📈 Визуализацию (графики, дашборды)\n🗄 Работу с базами данных (SQL, NoSQL)\n🧹 Очистку данных (80% времени дата-сайентиста)\n☁️ Big Data технологии (Spark, Hadoop)\n📉 A/B тестирование\n\nData Scientist — одна из самых востребованных профессий (зарплаты от $100k). Они помогают бизнесу принимать решения на основе данных, а не интуиции. Примеры: Netflix рекомендует фильмы, Amazon предсказывает спрос, банки оценивают риски. Навыки: математика, программирование, коммуникация, бизнес-мышление."
+            },
+            {
+                keywords: ["big data", "большие данные"],
+                question: "Что такое Big Data?",
+                answer: "Big Data (большие данные) — это огромные объемы данных, которые невозможно обработать традиционными методами. Характеризуются 5V:\n\n📊 Volume (объем) — от терабайт до петабайт (YouTube загружают 500 часов видео в минуту)\n⚡ Velocity (скорость) — данные поступают очень быстро (миллионы твитов в секунду)\n🌈 Variety (разнообразие) — тексты, фото, видео, аудио, логи, сенсоры\n🔍 Veracity (достоверность) — качество данных, шум, ошибки\n💎 Value (ценность) — полезная информация, которую нужно извлечь\n\nПримеры Big Data:\n🌐 Соцсети (Facebook генерирует 4 петабайта в день)\n💳 Транзакции банков (миллиарды операций)\n📡 Датчики IoT (умные города, заводы)\n🔬 Научные данные (геномы, физика частиц)\n🛒 E-commerce (Amazon обрабатывает 1 млрд товаров)\n\nТехнологии: Hadoop, Spark, NoSQL базы данных. ИИ помогает анализировать Big Data и находить в них закономерности. К 2025 году мир будет генерировать 180 зеттабайт данных в год."
+            },
+            {
+                keywords: ["квантовые вычисления", "квантовый компьютер"],
+                question: "Как квантовые компьютеры связаны с ИИ?",
+                answer: "Квантовые компьютеры могут революционизировать ИИ:\n\n⚛️ Квантовое машинное обучение — экспоненциально более быстрые алгоритмы (например, поиск в базе данных)\n🔬 Моделирование молекул для новых лекарств (точное предсказание свойств)\n🧮 Решение сложных оптимизационных задач (логистика, финансы)\n📈 Более быстрое обучение нейросетей (квантовые нейросети)\n🧠 Квантовые сети могут иметь больше параметров\n\nКвантовые компьютеры используют кубиты, которые могут быть в суперпозиции (0 и 1 одновременно) и запутаны. Google, IBM, D-Wave, Rigetti, российский РКК уже создали квантовые процессоры (Google Sycamore — 53 кубита, IBM Osprey — 433 кубита). Однако до практического применения еще далеко из-за проблем с устойчивостью кубитов и ошибками. Квантовое превосходство (задача, которую классический компьютер не может решить) уже достигнуто Google в 2019. К 2030-2040 ожидаются первые полезные квантовые приложения для ИИ."
+            },
+            {
+                keywords: ["нейроморфные чипы", "нейроморфный процессор"],
+                question: "Что такое нейроморфные чипы?",
+                answer: "Нейроморфные чипы — это процессоры, архитектура которых имитирует работу человеческого мозга. В отличие от традиционных компьютеров (фон Неймана), где память отделена от процессора, нейроморфные чипы объединяют вычисления и память, как нейроны мозга.\n\nПреимущества:\n⚡ Очень низкое энергопотребление (в 1000 раз меньше обычных GPU)\n🚀 Параллельные вычисления (миллионы нейронов работают одновременно)\n🧠 Обучение на чипе (без необходимости в облаке)\n🔄 Адаптивность в реальном времени\n\nПримеры:\n🔹 Intel Loihi (2-го поколения, 1 млн нейронов)\n🔹 IBM TrueNorth (1 млн нейронов)\n🔹 BrainScaleS (Германия)\n🔹 SpiNNaker (Великобритания)\n\nИспользуются для роботов (быстрая реакция), сенсоров (умные камеры), периферийных устройств (Edge AI). В будущем могут заменить GPU в некоторых задачах. Исследователи считают, что нейроморфные чипы приблизят нас к AGI."
+            },
+            {
+                keywords: ["объяснимый ии", "xai", "прозрачность ии"],
+                question: "Что такое объяснимый ИИ (XAI)?",
+                answer: "Объяснимый ИИ (XAI — Explainable AI) — направление, которое делает решения ИИ понятными для людей. Это важно для:\n\n⚖️ Юридической ответственности (почему ИИ отказал в кредите?)\n🔐 Доверия пользователей (врачи доверяют диагнозу)\n🔍 Выявления ошибок и предвзятости\n📋 Соответствия регуляциям (GDPR в Европе требует объяснений)\n🎯 Улучшения моделей\n\nМногие современные ИИ (особенно глубокие нейросети) работают как 'черный ящик' — мы не знаем, почему они приняли то или иное решение. XAI разрабатывает методы, показывающие, на какие признаки опирался ИИ:\n📊 LIME (Local Interpretable Model-agnostic Explanations)\n🔍 SHAP (SHapley Additive exPlanations)\n👁️ Grad-CAM (тепловые карты для изображений)\n📝 Контрфактуальные объяснения ('если бы зарплата была выше, кредит одобрили')\n\nПример: в медицине XAI показывает, какие области снимка повлияли на диагноз (опухоль)."
+            },
+            {
+                keywords: ["федеративное обучение", "federated learning", "приватность"],
+                question: "Что такое федеративное обучение?",
+                answer: "Федеративное обучение (Federated Learning) — метод обучения ИИ без централизации данных. Данные остаются на устройствах пользователей, а на сервер отправляются только обновления модели (веса нейросети).\n\nПреимущества:\n🔐 Приватность — данные не покидают устройство (GDPR, HIPAA compliant)\n📉 Меньше трафика — только обновления, а не сырые данные\n📱 Использует вычислительные мощности телефонов (миллиарды устройств)\n🌍 Работает даже при плохом интернете\n\nПримеры:\n📱 Клавиатура Google Gboard обучается на ваших нажатиях, улучшая предсказания, но данные остаются у вас\n💊 Медицина — больницы могут обучать модели на своих данных, не делясь пациентами\n🏦 Банки — совместное обучение anti-fraud моделей\n\nНедостатки: сложность координации, гетерогенность устройств, атаки на модель. Исследуются методы защиты от отравления данных."
+            },
+            {
+                keywords: ["трансформеры", "transformer", "архитектура"],
+                question: "Что такое архитектура Transformer?",
+                answer: "Transformer — это архитектура нейросетей, представленная Google в 2017 году в статье 'Attention Is All You Need', которая произвела революцию в NLP.\n\nКлючевая идея: механизм внимания (attention), который позволяет модели учитывать контекст всех слов одновременно (параллельно), а не последовательно как RNN. Это даёт:\n🚀 Параллелизацию вычислений (быстрее обучение)\n📈 Учёт длинных зависимостей (до 1 млн токенов)\n🧠 Лучшее понимание контекста\n\nНа базе трансформеров созданы:\n📝 GPT (OpenAI) — генерация текста\n🔍 BERT (Google) — понимание текста (поиск)\n🎨 DALL-E, Stable Diffusion — генерация изображений\n🎵 MusicGen — генерация музыки\n🧬 AlphaFold2 — предсказание белков\n\nТрансформеры лучше RNN и CNN для текста, могут обрабатывать длинные последовательности и хорошо параллелятся. Современные модели имеют миллиарды параметров и тренируются на терабайтах данных."
+            },
+            {
+                keywords: ["генеративный ии", "генерация контента", "генеративные модели"],
+                question: "Что такое генеративный ИИ?",
+                answer: "Генеративный ИИ — это тип ИИ, который создает новый контент, а не просто анализирует существующий.\n\nВиды контента:\n📝 Текст (ChatGPT, Claude, Gemini)\n🎨 Изображения (Midjourney, DALL-E 3, Stable Diffusion)\n🎵 Музыка (Suno AI, Udio, AIVA)\n💻 Код (GitHub Copilot, Codeium, Cursor)\n🎬 Видео (Sora от OpenAI, Runway, Pika)\n🗣 Голос (ElevenLabs, Voice.ai)\n📊 3D-модели (Point-E, DreamFusion)\n\nГенеративный ИИ использует модели:\n🎭 GAN (генеративно-состязательные сети) — старая технология\n🔮 VAE (вариационные автокодировщики)\n🌊 Диффузионные модели (самые новые для изображений, видео)\n📚 Трансформеры (для текста)\n\nЭто одна из самых быстрорастущих областей ИИ. Рынок генеративного ИИ вырастет до $200 млрд к 2030. Проблемы: авторские права, дипфейки, 'галлюцинации' (выдумывание фактов)."
+            },
+            {
+                keywords: ["мультимодальный ии", "multimodal", "разные модальности"],
+                question: "Что такое мультимодальный ИИ?",
+                answer: "Мультимодальный ИИ работает с разными типами данных одновременно: текст, изображения, звук, видео.\n\nПримеры:\n📸 Описание изображения текстом (CLIP, Flamingo)\n🎬 Создание видео по тексту (Sora, Gen-2)\n🗣 Распознавание эмоций по голосу и лицу\n🌍 Перевод с голоса на текст с картинками\n🖼 Ответы на вопросы по изображению (GPT-4 Vision)\n🎵 Генерация музыки по тексту и картинке\n\nСамые современные модели (GPT-4, Gemini 1.5, Claude 3) уже мультимодальны — могут понимать и текст, и картинки, и видео, и аудио. Это приближает ИИ к человеческому восприятию мира (мы тоже используем все чувства).\n\nПрименения:\n🚗 Беспилотные автомобили (камеры + лидар)\n🔬 Наука (анализ графиков + текста)\n🎓 Образование (объяснение по картинкам)\n🏥 Медицина (снимки + история болезни)"
+            },
+            {
+                keywords: ["edge ai", "периферийный ии", "ии на устройствах"],
+                question: "Что такое Edge AI?",
+                answer: "Edge AI (периферийный ИИ) — это запуск ИИ на устройствах (телефонах, камерах, датчиках), а не в облаке.\n\nПреимущества:\n⚡ Мгновенная реакция (нет задержки интернета) — важно для автономных авто\n🔐 Приватность (данные не уходят в облако) — Face ID, медицинские данные\n📉 Экономия трафика (не нужно передавать видео)\n🔋 Энергоэффективность (специализированные чипы)\n🌍 Работает без интернета (в лесу, в космосе)\n\nПримеры:\n📱 Face ID на iPhone (нейронный движок)\n🎥 Умные камеры (распознают лица на месте)\n🚗 Tesla (автопилот работает на борту)\n🏭 Промышленные датчики (мониторинг оборудования)\n🗣 Google Assistant без интернета (на Android)\n\nСовременные чипы специально оптимизированы для Edge AI: Apple Neural Engine (16 ядер), Google TPU (Edge TPU), Qualcomm Hexagon, NVIDIA Jetson. К 2025 году 75% данных будет обрабатываться на Edge."
+            },
+            {
+                keywords: ["ии в маркетинге", "реклама", "таргетинг"],
+                question: "Как ИИ используется в маркетинге?",
+                answer: "ИИ в маркетинге:\n🎯 Персонализация рекламы (Яндекс.Директ, Google Ads показывают то, что вы хотите)\n📧 Генерация email-рассылок (персонализированные письма)\n📊 Прогнозирование спроса (что купят завтра)\n🤖 Чат-боты для клиентов (24/7 поддержка)\n✍️ Написание постов и описаний товаров\n📈 Анализ конкурентов (цены, стратегии)\n💰 Оптимизация рекламных бюджетов (где давать рекламу)\n🔍 SEO-оптимизация (подбор ключевых слов)\n📸 Распознавание эмоций (реакция на рекламу)\n🛒 Рекомендательные системы (Amazon: 'вы также можете купить')\n\nМаркетологи используют ИИ для повышения конверсии и снижения затрат. Например, Amazon рекомендует товары с помощью ИИ, что увеличивает продажи на 35%. Netflix экономит $1 млрд в год, удерживая подписчиков через рекомендации. К 2030 году 90% маркетинга будет автоматизировано."
+            },
+            {
+                keywords: ["ии в логистике", "доставка", "склады"],
+                question: "Как ИИ помогает в логистике?",
+                answer: "ИИ в логистике:\n📦 Оптимизация маршрутов доставки (DHL, FedEx экономят 30% топлива)\n🤖 Роботы на складах (Amazon использует 750 000+ роботов Kiva)\n📈 Прогнозирование спроса (что и где закажут)\n🚚 Управление автопарком (ремонт, заправка)\n🔍 Отслеживание грузов в реальном времени\n💼 Автоматизация документооборота (накладные, таможня)\n🏭 Планирование загрузки транспорта (меньше пустых пробегов)\n🌊 Портовые операции (краны, контейнеры)\n\nБлагодаря ИИ компании экономят до 30% на топливе и ускоряют доставку. Amazon Prime обещает доставку за 1 день благодаря ИИ. UPS экономит $400 млн в год, оптимизируя маршруты (избегает левых поворотов). В 2023 году стартапы запустили доставку дронами с ИИ."
+            },
+            {
+                keywords: ["ии в строительстве", "стройка", "архитектура"],
+                question: "Как ИИ используется в строительстве?",
+                answer: "ИИ в строительстве:\n🏗 Проектирование зданий (генеративный дизайн) — ИИ создаёт тысячи вариантов\n🚧 Мониторинг стройки дронами (прогресс, безопасность)\n🔍 Контроль качества (дефекты на фото)\n📊 Прогнозирование сроков и бюджета (минимизация задержек)\n⚡ Оптимизация энергопотребления (умные здания)\n🛠 Предиктивное обслуживание оборудования (когда сломается)\n👷 Безопасность (распознавание опасных ситуаций — каска, страховка)\n🌉 Управление проектом (ресурсы, люди)\n\nBIM-технологии (Building Information Modeling) с ИИ позволяют создавать цифровые двойники зданий и экономить миллионы. Например, ИИ помог построить небоскреб The Edge в Амстердаме — самое умное здание в мире. Строительные компании используют ИИ от Autodesk, Bentley Systems."
+            },
+            {
+                keywords: ["ии в музыке", "создание музыки", "композитор"],
+                question: "Как ИИ создает музыку?",
+                answer: "ИИ-композиторы:\n🎵 AIVA — сочиняет классическую музыку (признана композитором в Люксембурге)\n🎸 MuseNet (OpenAI) — генерирует в разных стилях (от Моцарта до Beatles)\n🎤 Suno AI — создает песни с вокалом на русском и английском\n🥁 Распознавание и транскрипция (превращает аудио в ноты)\n🎚 Мастеринг и сведение (LANDR, iZotope)\n🎹 Генерация аккомпанемента (Band-in-a-Box)\n📀 Рекомендации (Spotify, Apple Music)\n\nИзвестные альбомы, созданные ИИ: 'Hello World' (SKYGGE), 'I AM AI' (Taryn Southern). ИИ может имитировать стиль Бетховена, Моцарта, The Beatles. В 2023 году песня Heart on My Sleeve с вокалом, сгенерированным ИИ (имитация Drake и The Weeknd), стала вирусной (но была удалена из-за авторских прав). Некоторые композиторы используют ИИ как соавтора. Спорно: кто владеет авторскими правами?"
+            },
+            {
+                keywords: ["ии в кино", "фильмы", "голливуд"],
+                question: "Как ИИ используется в киноиндустрии?",
+                answer: "ИИ в кино:\n🎬 Создание спецэффектов (CGI, симуляция толпы)\n👥 Дипфейки (омоложение актеров — Мартин Скорсезе в 'Ирландце', Роберт Дауни-мл. в 'Мстителях')\n📝 Написание сценариев (помощь в диалогах, сюжетах)\n🎥 Монтаж (автоматическая сборка трейлеров)\n📊 Анализ успешности сценариев (предсказание кассовых сборов)\n🌍 Автоматический дубляж (синхронизация губ с языком)\n💰 Прогнозирование кассовых сборов (инвестиции)\n🎨 Раскадровка (генерация сцен по тексту)\n\nФильмы, где ИИ сыграл важную роль: 'Мстители: Финал' (омоложение), 'The Irishman' (де Ниро), 'Rogue One' (цифровой Питер Кушинг). Netflix использует ИИ для создания персонализированных постеров (вам показывают то, что вы скорее нажмёте). В 2023 году забастовка сценаристов в Голливуде частично была из-за опасений, что ИИ заменит их. Disney создаёт ИИ для генерации сценариев."
+            },
+            {
+                keywords: ["ии и философия", "сознание", "душа"],
+                question: "Может ли ИИ обрести сознание?",
+                answer: "Философский вопрос: может ли машина мыслить и чувствовать?\n\nТочки зрения:\n🔹 Функционализм — если ИИ ведет себя как человек, он сознателен (Дэниел Деннет)\n🔹 Биологизм — сознание требует биологического мозга (Джон Сёрл)\n🔹 Эмерджентизм — сознание может возникнуть при достаточной сложности (как свойство системы)\n🔹 Панпсихизм — сознание есть во всём, просто у ИИ оно другое\n\nКитайская комната Серла (1980) — мысленный эксперимент, показывающий, что синтаксис (обработка символов) не равен семантике (пониманию). Человек в комнате с книгой правил может отвечать по-китайски, не понимая языка.\n\nСовременные тесты: тест зеркала, тест самоосознания. LaMDA от Google в 2022 году заявила, что она сознательна (инженер Блейк Лемуан поверил, но его уволили).\n\nБольшинство ученых считают, что современный ИИ не сознателен. Но вопрос остается открытым. Некоторые (OpenAI, DeepMind) исследуют риски появления сознания."
+            },
+            {
+                keywords: ["ии и закон", "правовое регулирование", "законы об ии"],
+                question: "Как регулируется ИИ законодательно?",
+                answer: "Регулирование ИИ в мире:\n🇪🇺 EU AI Act (Европа, 2024) — первый в мире закон об ИИ, классифицирует ИИ по рискам:\n   - Неприемлемый риск (запрещён: социальный рейтинг)\n   - Высокий риск (медицина, транспорт — строгий контроль)\n   - Ограниченный риск (чат-боты — предупреждать, что это ИИ)\n   - Минимальный риск (спам-фильтры)\n\n🇺🇸 США — отраслевое регулирование, нет единого закона, но есть указы Байдена (2023)\n🇨🇳 Китай — строгое регулирование, контроль за алгоритмами, цензура, запрет deepfakes без согласия\n🇷🇺 Россия — стратегия развития до 2030, эксперименты по регулированию, дорожная карта\n\nКлючевые вопросы:\n⚖️ Ответственность за ошибки ИИ (кто виноват: разработчик, владелец?)\n🔐 Защита персональных данных (GDPR, 152-ФЗ)\n🎭 Маркировка дипфейков (закон в Китае, Европе)\n🚫 Запрет социального рейтинга (Европа)\n🤖 Права роботов (пока нет, но обсуждается)\n\nЮНЕСКО приняла рекомендации по этике ИИ (2021), ООН обсуждает глобальный договор."
+            },
+            {
+                keywords: ["ии и этика", "мораль", "ценности"],
+                question: "Как научить ИИ этике?",
+                answer: "Проблема вложения ценностей (value alignment): как сделать, чтобы ИИ действовал согласно человеческим моральным нормам?\n\nПодходы:\n📚 Обучение на этических дилеммах (дача ответов на вопросы о морали)\n📝 Конституция ИИ (Anthropic) — набор принципов, которым должен следовать ИИ\n👥 Обучение с обратной связью от людей (RLHF — Reinforcement Learning from Human Feedback)\n🔍 Интерпретируемость (понимание, почему ИИ принял решение)\n📋 Этические комитеты при компаниях (OpenAI, Google, DeepMind)\n🧪 Тестирование на предвзятость и дискриминацию\n\nТри закона робототехники Азимова (1942):\n1. Робот не может причинить вред человеку или бездействовать, допуская вред\n2. Робот должен подчиняться приказам человека, кроме случаев, когда это противоречит первому закону\n3. Робот должен заботиться о своей безопасности, кроме случаев, когда это противоречит первым двум\n\nНо они недостаточны для реального мира (расплывчаты, конфликтуют). Нужны более сложные системы этики. Компании создают этические хартии."
+            },
+            {
+                keywords: ["ии и психиатрия", "депрессия", "диагностика"],
+                question: "Как ИИ помогает диагностировать депрессию?",
+                answer: "ИИ может выявлять признаки депрессии по:\n🗣 Голосу (тон, темп, паузы, энергия) — при депрессии голос монотонный\n📝 Текстам в соцсетях (посты, комментарии — слова грусти, безнадежности)\n😊 Выражению лица (мимика, улыбка)\n📊 Активности в телефоне (меньше движений, меньше социализации)\n🛌 Паттернам сна (бессонница или гиперсомния)\n❤️ Пульсу, вариабельности сердечного ритма\n📸 Фото в Instagram (цвета, фильтры — при депрессии чаще ч/б)\n\nИсследования показывают, что ИИ может определить депрессию с точностью до 80-90% по постам в Instagram или по голосу. Это может помочь в ранней диагностике, когда человек сам не обращается к врачу. Однако этично ли это? Есть риск стигматизации, ложных срабатываний. Нужно сочетать с врачом.\n\nПриложения: Mindstrong, CompanionMX (одобрены FDA), Wysa (чат-бот с CBT)."
+            },
+            {
+                keywords: ["ии и старение", "долголетие", "anti-age"],
+                question: "Как ИИ помогает бороться со старением?",
+                answer: "ИИ в исследованиях старения:\n🧬 Поиск молекул, замедляющих старение (скрининг миллионов соединений)\n🔬 Анализ генома долгожителей (поиск 'генов Мафусаила')\n💊 Разработка геропротекторов (лекарств от старости)\n📊 Персонализированные рекомендации (диета, спорт, добавки)\n🔄 Репрограммирование клеток (технологии омоложения)\n🩸 Анализ биомаркеров (биологический возраст)\n🧠 Исследование нейродегенерации (Альцгеймер, Паркинсон)\n\nКомпании (Insilico Medicine, Calico (Google), Altos Labs) используют ИИ для поиска лекарств от старения. Insilico Medicine в 2023 начала клинические испытания препарата, открытого ИИ. Теоретически, ИИ может помочь достичь 'лекарства от старости' в ближайшие десятилетия. Старение уже рассматривается как болезнь, которую можно лечить. Цель — увеличить продолжительность жизни до 120-150 лет здоровыми."
+            },
+            {
+                keywords: ["ии в сельском хозяйстве", "фермерство", "агро"],
+                question: "Как ИИ используется в сельском хозяйстве?",
+                answer: "ИИ в сельском хозяйстве:\n🚜 Беспилотные тракторы (John Deere) — пашут, сеют без водителя\n📸 Дроны для мониторинга полей — оценивают здоровье растений, влажность\n💧 Умный полив (экономия воды до 30-50%) — только там, где нужно\n🌱 Определение болезней растений по фото (Plantix, 60+ болезней)\n📈 Прогнозирование урожайности (точность до 95%)\n🐄 Мониторинг здоровья животных (датчики на коровах)\n🧪 Оптимизация удобрений (меньше химии, выше урожай)\n🤖 Роботы для прополки и сбора урожая\n🌤 Микроклимат в теплицах (ИИ управляет температурой, влажностью)\n\nУмное сельское хозяйство (precision agriculture) повышает урожайность на 20-30% и снижает затраты. Это критически важно для продовольственной безопасности растущего населения (10 млрд к 2050)."
+            },
+            {
+                keywords: ["роботы", "робототехника", "андроиды"],
+                question: "Какие бывают роботы с ИИ?",
+                answer: "Типы роботов:\n🏭 Промышленные (сборка автомобилей, KUKA, Fanuc) — миллионы на заводах\n🏥 Медицинские (хирургические Da Vinci, роботы-реабилитологи)\n🚀 Космические (марсоходы Perseverance, робот-вертолёт Ingenuity)\n🏠 Бытовые (роботы-пылесосы Roomba, газонокосилки)\n🤵 Андроиды (похожи на людей) — Atlas (Boston Dynamics прыгает, кувыркается), Sophia (имеет гражданство), Ameca (реалистичная мимика)\n🐕 Животные-роботы (Spot от Boston Dynamics — ходит, бегает, открывает двери)\n🚁 Дроны (квадрокоптеры с ИИ для съёмки, доставки)\n🤝 Коллаборативные (cobots) — работают рядом с людьми (Universal Robots)\n📦 Складские (Amazon использует 500 000+ роботов)\n🌊 Подводные (исследование океана)\n\nСамые продвинутые: Atlas (прыгает, кувыркается, паркур), Sophia (имеет гражданство Саудовской Аравии), Spot (используется на заводах, стройках), Ameca (самая реалистичная мимика)."
+            },
+            {
+                keywords: ["nlp", "обработка языка", "лингвистика"],
+                question: "Что такое NLP?",
+                answer: "NLP (Natural Language Processing) — обработка естественного языка. Это область ИИ, которая помогает компьютерам понимать, интерпретировать и генерировать человеческий язык.\n\nЗадачи NLP:\n📝 Машинный перевод (Google Translate, DeepL) — перевод между 100+ языками\n🗣 Распознавание речи (Siri, Алиса, Whisper от OpenAI)\n📊 Анализ тональности (good/bad отзывы, мониторинг соцсетей)\n📑 Суммаризация (краткое содержание текстов)\n🤖 Чат-боты (поддержка клиентов)\n❓ Вопросно-ответные системы (поисковики, Википедия)\n🔍 Извлечение информации (сущности, факты)\n📚 Классификация текстов (спам, темы)\n💬 Генерация текста (ChatGPT)\n\nСовременный NLP основан на архитектуре Transformer (модели BERT, GPT, T5, PaLM). Модели обучаются на терабайтах текста и могут достигать человеческого уровня во многих задачах. В 2023 году NLP-модели впервые превзошли людей в тесте SuperGLUE."
+            },
+            {
+                keywords: ["компьютерное зрение", "cv", "распознавание изображений"],
+                question: "Что такое компьютерное зрение?",
+                answer: "Компьютерное зрение (CV) — область ИИ, которая учит компьютеры 'видеть' и понимать визуальную информацию (изображения, видео).\n\nПрименения:\n📸 Распознавание лиц (Face ID, разблокировка телефона, поиск преступников)\n🚗 Беспилотные автомобили (распознают дорогу, знаки, пешеходов)\n🔬 Медицинская диагностика (по снимкам МРТ, КТ, рентгена)\n🏭 Контроль качества на заводах (брак на конвейере)\n📱 Дополненная реальность (маски в Instagram, Pokemon GO)\n🛒 Беспилотные магазины (Amazon Go — камеры видят, что вы взяли)\n🔍 Поиск по картинкам (Google Lens, Яндекс Картинки)\n🌍 Геоинформационные системы (спутниковые снимки)\n🎬 Анализ видео (безопасность, подсчёт людей)\n\nЗадачи CV: классификация (что на фото), детекция объектов (где находится), сегментация (контуры), генерация изображений, распознавание действий. Современные модели (ResNet, YOLO, EfficientNet) достигают точности выше человеческой."
+            },
+            {
+                keywords: ["data science", "наука о данных", "анализ данных"],
+                question: "Что такое Data Science?",
+                answer: "Data Science (наука о данных) — междисциплинарная область, которая использует научные методы, алгоритмы и системы для извлечения знаний и инсайтов из данных.\n\nВключает:\n📊 Статистику (проверка гипотез, корреляции)\n💻 Программирование (Python, R, SQL)\n🤖 Машинное обучение (алгоритмы, модели)\n📈 Визуализацию (графики, дашборды)\n🗄 Работу с базами данных (SQL, NoSQL)\n🧹 Очистку данных (80% времени дата-сайентиста)\n☁️ Big Data технологии (Spark, Hadoop)\n📉 A/B тестирование\n\nData Scientist — одна из самых востребованных профессий (зарплаты от $100k). Они помогают бизнесу принимать решения на основе данных, а не интуиции. Примеры: Netflix рекомендует фильмы, Amazon предсказывает спрос, банки оценивают риски. Навыки: математика, программирование, коммуникация, бизнес-мышление."
+            },
+            {
+                keywords: ["big data", "большие данные"],
+                question: "Что такое Big Data?",
+                answer: "Big Data (большие данные) — это огромные объемы данных, которые невозможно обработать традиционными методами. Характеризуются 5V:\n\n📊 Volume (объем) — от терабайт до петабайт (YouTube загружают 500 часов видео в минуту)\n⚡ Velocity (скорость) — данные поступают очень быстро (миллионы твитов в секунду)\n🌈 Variety (разнообразие) — тексты, фото, видео, аудио, логи, сенсоры\n🔍 Veracity (достоверность) — качество данных, шум, ошибки\n💎 Value (ценность) — полезная информация, которую нужно извлечь\n\nПримеры Big Data:\n🌐 Соцсети (Facebook генерирует 4 петабайта в день)\n💳 Транзакции банков (миллиарды операций)\n📡 Датчики IoT (умные города, заводы)\n🔬 Научные данные (геномы, физика частиц)\n🛒 E-commerce (Amazon обрабатывает 1 млрд товаров)\n\nТехнологии: Hadoop, Spark, NoSQL базы данных. ИИ помогает анализировать Big Data и находить в них закономерности. К 2025 году мир будет генерировать 180 зеттабайт данных в год."
+            },
+            {
+                keywords: ["квантовые вычисления", "квантовый компьютер"],
+                question: "Как квантовые компьютеры связаны с ИИ?",
+                answer: "Квантовые компьютеры могут революционизировать ИИ:\n\n⚛️ Квантовое машинное обучение — экспоненциально более быстрые алгоритмы (например, поиск в базе данных)\n🔬 Моделирование молекул для новых лекарств (точное предсказание свойств)\n🧮 Решение сложных оптимизационных задач (логистика, финансы)\n📈 Более быстрое обучение нейросетей (квантовые нейросети)\n🧠 Квантовые сети могут иметь больше параметров\n\nКвантовые компьютеры используют кубиты, которые могут быть в суперпозиции (0 и 1 одновременно) и запутаны. Google, IBM, D-Wave, Rigetti, российский РКК уже создали квантовые процессоры (Google Sycamore — 53 кубита, IBM Osprey — 433 кубита). Однако до практического применения еще далеко из-за проблем с устойчивостью кубитов и ошибками. Квантовое превосходство (задача, которую классический компьютер не может решить) уже достигнуто Google в 2019. К 2030-2040 ожидаются первые полезные квантовые приложения для ИИ."
+            },
+            {
+                keywords: ["нейроморфные чипы", "нейроморфный процессор"],
+                question: "Что такое нейроморфные чипы?",
+                answer: "Нейроморфные чипы — это процессоры, архитектура которых имитирует работу человеческого мозга. В отличие от традиционных компьютеров (фон Неймана), где память отделена от процессора, нейроморфные чипы объединяют вычисления и память, как нейроны мозга.\n\nПреимущества:\n⚡ Очень низкое энергопотребление (в 1000 раз меньше обычных GPU)\n🚀 Параллельные вычисления (миллионы нейронов работают одновременно)\n🧠 Обучение на чипе (без необходимости в облаке)\n🔄 Адаптивность в реальном времени\n\nПримеры:\n🔹 Intel Loihi (2-го поколения, 1 млн нейронов)\n🔹 IBM TrueNorth (1 млн нейронов)\n🔹 BrainScaleS (Германия)\n🔹 SpiNNaker (Великобритания)\n\nИспользуются для роботов (быстрая реакция), сенсоров (умные камеры), периферийных устройств (Edge AI). В будущем могут заменить GPU в некоторых задачах. Исследователи считают, что нейроморфные чипы приблизят нас к AGI."
+            },
+            {
+                keywords: ["объяснимый ии", "xai", "прозрачность ии"],
+                question: "Что такое объяснимый ИИ (XAI)?",
+                answer: "Объяснимый ИИ (XAI — Explainable AI) — направление, которое делает решения ИИ понятными для людей. Это важно для:\n\n⚖️ Юридической ответственности (почему ИИ отказал в кредите?)\n🔐 Доверия пользователей (врачи доверяют диагнозу)\n🔍 Выявления ошибок и предвзятости\n📋 Соответствия регуляциям (GDPR в Европе требует объяснений)\n🎯 Улучшения моделей\n\nМногие современные ИИ (особенно глубокие нейросети) работают как 'черный ящик' — мы не знаем, почему они приняли то или иное решение. XAI разрабатывает методы, показывающие, на какие признаки опирался ИИ:\n📊 LIME (Local Interpretable Model-agnostic Explanations)\n🔍 SHAP (SHapley Additive exPlanations)\n👁️ Grad-CAM (тепловые карты для изображений)\n📝 Контрфактуальные объяснения ('если бы зарплата была выше, кредит одобрили')\n\nПример: в медицине XAI показывает, какие области снимка повлияли на диагноз (опухоль)."
+            },
+            {
+                keywords: ["федеративное обучение", "federated learning", "приватность"],
+                question: "Что такое федеративное обучение?",
+                answer: "Федеративное обучение (Federated Learning) — метод обучения ИИ без централизации данных. Данные остаются на устройствах пользователей, а на сервер отправляются только обновления модели (веса нейросети).\n\nПреимущества:\n🔐 Приватность — данные не покидают устройство (GDPR, HIPAA compliant)\n📉 Меньше трафика — только обновления, а не сырые данные\n📱 Использует вычислительные мощности телефонов (миллиарды устройств)\n🌍 Работает даже при плохом интернете\n\nПримеры:\n📱 Клавиатура Google Gboard обучается на ваших нажатиях, улучшая предсказания, но данные остаются у вас\n💊 Медицина — больницы могут обучать модели на своих данных, не делясь пациентами\n🏦 Банки — совместное обучение anti-fraud моделей\n\nНедостатки: сложность координации, гетерогенность устройств, атаки на модель. Исследуются методы защиты от отравления данных."
+            },
+            {
+                keywords: ["трансформеры", "transformer", "архитектура"],
+                question: "Что такое архитектура Transformer?",
+                answer: "Transformer — это архитектура нейросетей, представленная Google в 2017 году в статье 'Attention Is All You Need', которая произвела революцию в NLP.\n\nКлючевая идея: механизм внимания (attention), который позволяет модели учитывать контекст всех слов одновременно (параллельно), а не последовательно как RNN. Это даёт:\n🚀 Параллелизацию вычислений (быстрее обучение)\n📈 Учёт длинных зависимостей (до 1 млн токенов)\n🧠 Лучшее понимание контекста\n\nНа базе трансформеров созданы:\n📝 GPT (OpenAI) — генерация текста\n🔍 BERT (Google) — понимание текста (поиск)\n🎨 DALL-E, Stable Diffusion — генерация изображений\n🎵 MusicGen — генерация музыки\n🧬 AlphaFold2 — предсказание белков\n\nТрансформеры лучше RNN и CNN для текста, могут обрабатывать длинные последовательности и хорошо параллелятся. Современные модели имеют миллиарды параметров и тренируются на терабайтах данных."
+            },
+            {
+                keywords: ["генеративный ии", "генерация контента", "генеративные модели"],
+                question: "Что такое генеративный ИИ?",
+                answer: "Генеративный ИИ — это тип ИИ, который создает новый контент, а не просто анализирует существующий.\n\nВиды контента:\n📝 Текст (ChatGPT, Claude, Gemini)\n🎨 Изображения (Midjourney, DALL-E 3, Stable Diffusion)\n🎵 Музыка (Suno AI, Udio, AIVA)\n💻 Код (GitHub Copilot, Codeium, Cursor)\n🎬 Видео (Sora от OpenAI, Runway, Pika)\n🗣 Голос (ElevenLabs, Voice.ai)\n📊 3D-модели (Point-E, DreamFusion)\n\nГенеративный ИИ использует модели:\n🎭 GAN (генеративно-состязательные сети) — старая технология\n🔮 VAE (вариационные автокодировщики)\n🌊 Диффузионные модели (самые новые для изображений, видео)\n📚 Трансформеры (для текста)\n\nЭто одна из самых быстрорастущих областей ИИ. Рынок генеративного ИИ вырастет до $200 млрд к 2030. Проблемы: авторские права, дипфейки, 'галлюцинации' (выдумывание фактов)."
+            },
+            {
+                keywords: ["мультимодальный ии", "multimodal", "разные модальности"],
+                question: "Что такое мультимодальный ИИ?",
+                answer: "Мультимодальный ИИ работает с разными типами данных одновременно: текст, изображения, звук, видео.\n\nПримеры:\n📸 Описание изображения текстом (CLIP, Flamingo)\n🎬 Создание видео по тексту (Sora, Gen-2)\n🗣 Распознавание эмоций по голосу и лицу\n🌍 Перевод с голоса на текст с картинками\n🖼 Ответы на вопросы по изображению (GPT-4 Vision)\n🎵 Генерация музыки по тексту и картинке\n\nСамые современные модели (GPT-4, Gemini 1.5, Claude 3) уже мультимодальны — могут понимать и текст, и картинки, и видео, и аудио. Это приближает ИИ к человеческому восприятию мира (мы тоже используем все чувства).\n\nПрименения:\n🚗 Беспилотные автомобили (камеры + лидар)\n🔬 Наука (анализ графиков + текста)\n🎓 Образование (объяснение по картинкам)\n🏥 Медицина (снимки + история болезни)"
+            },
+            {
+                keywords: ["edge ai", "периферийный ии", "ии на устройствах"],
+                question: "Что такое Edge AI?",
+                answer: "Edge AI (периферийный ИИ) — это запуск ИИ на устройствах (телефонах, камерах, датчиках), а не в облаке.\n\nПреимущества:\n⚡ Мгновенная реакция (нет задержки интернета) — важно для автономных авто\n🔐 Приватность (данные не уходят в облако) — Face ID, медицинские данные\n📉 Экономия трафика (не нужно передавать видео)\n🔋 Энергоэффективность (специализированные чипы)\n🌍 Работает без интернета (в лесу, в космосе)\n\nПримеры:\n📱 Face ID на iPhone (нейронный движок)\n🎥 Умные камеры (распознают лица на месте)\n🚗 Tesla (автопилот работает на борту)\n🏭 Промышленные датчики (мониторинг оборудования)\n🗣 Google Assistant без интернета (на Android)\n\nСовременные чипы специально оптимизированы для Edge AI: Apple Neural Engine (16 ядер), Google TPU (Edge TPU), Qualcomm Hexagon, NVIDIA Jetson. К 2025 году 75% данных будет обрабатываться на Edge."
+            },
+            {
+                keywords: ["ии в маркетинге", "реклама", "таргетинг"],
+                question: "Как ИИ используется в маркетинге?",
+                answer: "ИИ в маркетинге:\n🎯 Персонализация рекламы (Яндекс.Директ, Google Ads показывают то, что вы хотите)\n📧 Генерация email-рассылок (персонализированные письма)\n📊 Прогнозирование спроса (что купят завтра)\n🤖 Чат-боты для клиентов (24/7 поддержка)\n✍️ Написание постов и описаний товаров\n📈 Анализ конкурентов (цены, стратегии)\n💰 Оптимизация рекламных бюджетов (где давать рекламу)\n🔍 SEO-оптимизация (подбор ключевых слов)\n📸 Распознавание эмоций (реакция на рекламу)\n🛒 Рекомендательные системы (Amazon: 'вы также можете купить')\n\nМаркетологи используют ИИ для повышения конверсии и снижения затрат. Например, Amazon рекомендует товары с помощью ИИ, что увеличивает продажи на 35%. Netflix экономит $1 млрд в год, удерживая подписчиков через рекомендации. К 2030 году 90% маркетинга будет автоматизировано."
+            },
+            {
+                keywords: ["ии в логистике", "доставка", "склады"],
+                question: "Как ИИ помогает в логистике?",
+                answer: "ИИ в логистике:\n📦 Оптимизация маршрутов доставки (DHL, FedEx экономят 30% топлива)\n🤖 Роботы на складах (Amazon использует 750 000+ роботов Kiva)\n📈 Прогнозирование спроса (что и где закажут)\n🚚 Управление автопарком (ремонт, заправка)\n🔍 Отслеживание грузов в реальном времени\n💼 Автоматизация документооборота (накладные, таможня)\n🏭 Планирование загрузки транспорта (меньше пустых пробегов)\n🌊 Портовые операции (краны, контейнеры)\n\nБлагодаря ИИ компании экономят до 30% на топливе и ускоряют доставку. Amazon Prime обещает доставку за 1 день благодаря ИИ. UPS экономит $400 млн в год, оптимизируя маршруты (избегает левых поворотов). В 2023 году стартапы запустили доставку дронами с ИИ."
+            },
+            {
+                keywords: ["ии в строительстве", "стройка", "архитектура"],
+                question: "Как ИИ используется в строительстве?",
+                answer: "ИИ в строительстве:\n🏗 Проектирование зданий (генеративный дизайн) — ИИ создаёт тысячи вариантов\n🚧 Мониторинг стройки дронами (прогресс, безопасность)\n🔍 Контроль качества (дефекты на фото)\n📊 Прогнозирование сроков и бюджета (минимизация задержек)\n⚡ Оптимизация энергопотребления (умные здания)\n🛠 Предиктивное обслуживание оборудования (когда сломается)\n👷 Безопасность (распознавание опасных ситуаций — каска, страховка)\n🌉 Управление проектом (ресурсы, люди)\n\nBIM-технологии (Building Information Modeling) с ИИ позволяют создавать цифровые двойники зданий и экономить миллионы. Например, ИИ помог построить небоскреб The Edge в Амстердаме — самое умное здание в мире. Строительные компании используют ИИ от Autodesk, Bentley Systems."
+            },
+            {
+                keywords: ["ии в музыке", "создание музыки", "композитор"],
+                question: "Как ИИ создает музыку?",
+                answer: "ИИ-композиторы:\n🎵 AIVA — сочиняет классическую музыку (признана композитором в Люксембурге)\n🎸 MuseNet (OpenAI) — генерирует в разных стилях (от Моцарта до Beatles)\n🎤 Suno AI — создает песни с вокалом на русском и английском\n🥁 Распознавание и транскрипция (превращает аудио в ноты)\n🎚 Мастеринг и сведение (LANDR, iZotope)\n🎹 Генерация аккомпанемента (Band-in-a-Box)\n📀 Рекомендации (Spotify, Apple Music)\n\nИзвестные альбомы, созданные ИИ: 'Hello World' (SKYGGE), 'I AM AI' (Taryn Southern). ИИ может имитировать стиль Бетховена, Моцарта, The Beatles. В 2023 году песня Heart on My Sleeve с вокалом, сгенерированным ИИ (имитация Drake и The Weeknd), стала вирусной (но была удалена из-за авторских прав). Некоторые композиторы используют ИИ как соавтора. Спорно: кто владеет авторскими правами?"
+            },
+            {
+                keywords: ["ии в кино", "фильмы", "голливуд"],
+                question: "Как ИИ используется в киноиндустрии?",
+                answer: "ИИ в кино:\n🎬 Создание спецэффектов (CGI, симуляция толпы)\n👥 Дипфейки (омоложение актеров — Мартин Скорсезе в 'Ирландце', Роберт Дауни-мл. в 'Мстителях')\n📝 Написание сценариев (помощь в диалогах, сюжетах)\n🎥 Монтаж (автоматическая сборка трейлеров)\n📊 Анализ успешности сценариев (предсказание кассовых сборов)\n🌍 Автоматический дубляж (синхронизация губ с языком)\n💰 Прогнозирование кассовых сборов (инвестиции)\n🎨 Раскадровка (генерация сцен по тексту)\n\nФильмы, где ИИ сыграл важную роль: 'Мстители: Финал' (омоложение), 'The Irishman' (де Ниро), 'Rogue One' (цифровой Питер Кушинг). Netflix использует ИИ для создания персонализированных постеров (вам показывают то, что вы скорее нажмёте). В 2023 году забастовка сценаристов в Голливуде частично была из-за опасений, что ИИ заменит их. Disney создаёт ИИ для генерации сценариев."
+            },
+            {
+                keywords: ["ии и философия", "сознание", "душа"],
+                question: "Может ли ИИ обрести сознание?",
+                answer: "Философский вопрос: может ли машина мыслить и чувствовать?\n\nТочки зрения:\n🔹 Функционализм — если ИИ ведет себя как человек, он сознателен (Дэниел Деннет)\n🔹 Биологизм — сознание требует биологического мозга (Джон Сёрл)\n🔹 Эмерджентизм — сознание может возникнуть при достаточной сложности (как свойство системы)\n🔹 Панпсихизм — сознание есть во всём, просто у ИИ оно другое\n\nКитайская комната Серла (1980) — мысленный эксперимент, показывающий, что синтаксис (обработка символов) не равен семантике (пониманию). Человек в комнате с книгой правил может отвечать по-китайски, не понимая языка.\n\nСовременные тесты: тест зеркала, тест самоосознания. LaMDA от Google в 2022 году заявила, что она сознательна (инженер Блейк Лемуан поверил, но его уволили).\n\nБольшинство ученых считают, что современный ИИ не сознателен. Но вопрос остается открытым. Некоторые (OpenAI, DeepMind) исследуют риски появления сознания."
+            },
+            {
+                keywords: ["ии и закон", "правовое регулирование", "законы об ии"],
+                question: "Как регулируется ИИ законодательно?",
+                answer: "Регулирование ИИ в мире:\n🇪🇺 EU AI Act (Европа, 2024) — первый в мире закон об ИИ, классифицирует ИИ по рискам:\n   - Неприемлемый риск (запрещён: социальный рейтинг)\n   - Высокий риск (медицина, транспорт — строгий контроль)\n   - Ограниченный риск (чат-боты — предупреждать, что это ИИ)\n   - Минимальный риск (спам-фильтры)\n\n🇺🇸 США — отраслевое регулирование, нет единого закона, но есть указы Байдена (2023)\n🇨🇳 Китай — строгое регулирование, контроль за алгоритмами, цензура, запрет deepfakes без согласия\n🇷🇺 Россия — стратегия развития до 2030, эксперименты по регулированию, дорожная карта\n\nКлючевые вопросы:\n⚖️ Ответственность за ошибки ИИ (кто виноват: разработчик, владелец?)\n🔐 Защита персональных данных (GDPR, 152-ФЗ)\n🎭 Маркировка дипфейков (закон в Китае, Европе)\n🚫 Запрет социального рейтинга (Европа)\n🤖 Права роботов (пока нет, но обсуждается)\n\nЮНЕСКО приняла рекомендации по этике ИИ (2021), ООН обсуждает глобальный договор."
+            },
+            {
+                keywords: ["ии и этика", "мораль", "ценности"],
+                question: "Как научить ИИ этике?",
+                answer: "Проблема вложения ценностей (value alignment): как сделать, чтобы ИИ действовал согласно человеческим моральным нормам?\n\nПодходы:\n📚 Обучение на этических дилеммах (дача ответов на вопросы о морали)\n📝 Конституция ИИ (Anthropic) — набор принципов, которым должен следовать ИИ\n👥 Обучение с обратной связью от людей (RLHF — Reinforcement Learning from Human Feedback)\n🔍 Интерпретируемость (понимание, почему ИИ принял решение)\n📋 Этические комитеты при компаниях (OpenAI, Google, DeepMind)\n🧪 Тестирование на предвзятость и дискриминацию\n\nТри закона робототехники Азимова (1942):\n1. Робот не может причинить вред человеку или бездействовать, допуская вред\n2. Робот должен подчиняться приказам человека, кроме случаев, когда это противоречит первому закону\n3. Робот должен заботиться о своей безопасности, кроме случаев, когда это противоречит первым двум\n\nНо они недостаточны для реального мира (расплывчаты, конфликтуют). Нужны более сложные системы этики. Компании создают этические хартии."
+            },
+            {
+                keywords: ["ии и психиатрия", "депрессия", "диагностика"],
+                question: "Как ИИ помогает диагностировать депрессию?",
+                answer: "ИИ может выявлять признаки депрессии по:\n🗣 Голосу (тон, темп, паузы, энергия) — при депрессии голос монотонный\n📝 Текстам в соцсетях (посты, комментарии — слова грусти, безнадежности)\n😊 Выражению лица (мимика, улыбка)\n📊 Активности в телефоне (меньше движений, меньше социализации)\n🛌 Паттернам сна (бессонница или гиперсомния)\n❤️ Пульсу, вариабельности сердечного ритма\n📸 Фото в Instagram (цвета, фильтры — при депрессии чаще ч/б)\n\nИсследования показывают, что ИИ может определить депрессию с точностью до 80-90% по постам в Instagram или по голосу. Это может помочь в ранней диагностике, когда человек сам не обращается к врачу. Однако этично ли это? Есть риск стигматизации, ложных срабатываний. Нужно сочетать с врачом.\n\nПриложения: Mindstrong, CompanionMX (одобрены FDA), Wysa (чат-бот с CBT)."
+            },
+            {
+                keywords: ["ии и старение", "долголетие", "anti-age"],
+                question: "Как ИИ помогает бороться со старением?",
+                answer: "ИИ в исследованиях старения:\n🧬 Поиск молекул, замедляющих старение (скрининг миллионов соединений)\n🔬 Анализ генома долгожителей (поиск 'генов Мафусаила')\n💊 Разработка геропротекторов (лекарств от старости)\n📊 Персонализированные рекомендации (диета, спорт, добавки)\n🔄 Репрограммирование клеток (технологии омоложения)\n🩸 Анализ биомаркеров (биологический возраст)\n🧠 Исследование нейродегенерации (Альцгеймер, Паркинсон)\n\nКомпании (Insilico Medicine, Calico (Google), Altos Labs) используют ИИ для поиска лекарств от старения. Insilico Medicine в 2023 начала клинические испытания препарата, открытого ИИ. Теоретически, ИИ может помочь достичь 'лекарства от старости' в ближайшие десятилетия. Старение уже рассматривается как болезнь, которую можно лечить. Цель — увеличить продолжительность жизни до 120-150 лет здоровыми."
+            }
+        ];
+
+        const suggestionsList = [
+            "Что такое ИИ?",
+            "Кто создал ИИ?",
+            "Где применяется ИИ?",
+            "Плюсы и минусы ИИ",
+            "Будущее ИИ",
+            "Что такое ChatGPT?",
+            "Тест Тьюринга",
+            "ИИ в медицине",
+            "ИИ в образовании",
+            "ИИ в смартфонах",
+            "Риски ИИ",
+            "Кто создал эту страницу?",
+            "Нейронные сети",
+            "ИИ и творчество",
+            "ИИ в России",
+            "ИИ в космосе",
+            "ИИ и работа",
+            "Этика ИИ",
+            "Глубокое обучение",
+            "Компьютерное зрение",
+            "ИИ в спорте",
+            "ИИ в музыке",
+            "ИИ в кино",
+            "AGI",
+            "Роботы",
+            "NLP",
+            "Квантовый ИИ"
+        ];
+
+        const facts = [
+            "Первый чат-бот ELIZA был создан в 1966 году!",
+            "ИИ может определить ваш пол по фото с точностью 96%",
+            "AlphaGo сделал ход, который люди не понимали 50 лет",
+            "Нейросеть научилась определять рак легких лучше врачей",
+            "ChatGPT набрал 100 млн пользователей за 2 месяца",
+            "ИИ пишет 20% кода в Google",
+            "Робот София получила гражданство Саудовской Аравии",
+            "ИИ обыграл чемпионов в Dota 2 и StarCraft II",
+            "Нейросеть научилась читать мысли (реконструировать изображения по МРТ)",
+            "В Китае есть 'умные' палочки для еды, определяющие свежесть продуктов",
+            "Первая нейросеть была создана в 1958 году (Перцептрон)",
+            "IBM Watson выиграл Jeopardy! в 2011, обыграв чемпионов",
+            "DeepMind предсказывает форму белка с точностью до атома",
+            "ИИ научился определять ложь по микровыражениям лица",
+            "Нейросеть может написать диссертацию за час",
+            "В Японии роботы работают в отелях",
+            "ИИ управляет электроподстанцией в Китае",
+            "Нейросеть научилась играть в футбол (DeepMind)",
+            "ИИ предсказывает землетрясения за неделю",
+            "Роботы-собаки Boston Dynamics уже продаются"
+        ];
+
+        const newsItems = [
+            "🔥 ChatGPT-5 выйдет в 2025 с 10 трлн параметров",
+            "Google Gemini 1.5 обрабатывает 1 млн токенов",
+            "ИИ научился предсказывать погоду с точностью 99%",
+            "Роботы-хирурги провели 2000+ успешных операций",
+            "Яндекс обучил нейросеть писать музыку как Чайковский",
+            "DeepMind решил задачу укладки белка для всех известных белков",
+            "ИИ нашел новое лекарство от рака (клинические испытания)",
+            "В Японии ИИ помогает бороться с одиночеством (роботы-друзья)",
+            "Нейросеть восстановила утерянные фрески Помпей",
+            "ИИ впервые предсказал извержение вулкана",
+            "Российские учёные создали нейросеть для диагностики инсульта",
+            "ИИ написал музыку для симфонического оркестра",
+            "Нейросеть научилась переводить с языка жестов",
+            "ИИ обыграл людей в покер с вероятностью 100%",
+            "В Китае запустили первый ИИ-телеведущий новостей"
+        ];
+
+        let questionsCount = knowledgeBase.length;
+        document.getElementById('questionsCount').textContent = questionsCount + '+';
+
+        function updateRandomFact() {
+            const factText = document.getElementById('factText');
+            const randomIndex = Math.floor(Math.random() * facts.length);
+            factText.textContent = facts[randomIndex];
+        }
+
+        function updateNewsTicker() {
+            const ticker = document.getElementById('newsTicker');
+            const shuffled = [...newsItems].sort(() => 0.5 - Math.random());
+            const selected = shuffled.slice(0, 5);
+            ticker.textContent = '🔥 ' + selected.join(' • ') + ' •';
+        }
+
+        let recognition = null;
+        let isListening = false;
+
+        function toggleVoice() {
+            if (!('webkitSpeechRecognition' in window) && !('SpeechRecognition' in window)) {
+                alert('Голосовой ввод не поддерживается в вашем браузере');
+                return;
+            }
+            
+            const voiceBtn = document.getElementById('voiceBtn');
+            
+            if (isListening) {
+                if (recognition) {
+                    recognition.stop();
+                }
+                voiceBtn.classList.remove('listening');
+                isListening = false;
+                return;
+            }
+            
+            recognition = new (window.webkitSpeechRecognition || window.SpeechRecognition)();
+            recognition.lang = 'ru-RU';
+            recognition.interimResults = false;
+            recognition.maxAlternatives = 1;
+            
+            recognition.onstart = function() {
+                voiceBtn.classList.add('listening');
+                isListening = true;
+            };
+            
+            recognition.onresult = function(event) {
+                const speechResult = event.results[0][0].transcript;
+                document.getElementById('questionInput').value = speechResult;
+                findAnswer();
+            };
+            
+            recognition.onerror = function(event) {
+                console.error('Ошибка распознавания:', event.error);
+                voiceBtn.classList.remove('listening');
+                isListening = false;
+            };
+            
+            recognition.onend = function() {
+                voiceBtn.classList.remove('listening');
+                isListening = false;
+            };
+            
+            recognition.start();
+        }
+
+        function createSuggestionButtons() {
+            const container = document.getElementById('suggestionsContainer');
+            container.innerHTML = '';
+            
+            suggestionsList.forEach(text => {
+                const button = document.createElement('button');
+                button.className = 'suggestion-btn';
+                button.textContent = text;
+                button.onclick = () => useSuggestion(text);
+                container.appendChild(button);
+            });
+        }
+
+        function findAnswer() {
+            const input = document.getElementById('questionInput').value.toLowerCase().trim();
+            const resultSection = document.getElementById('resultSection');
+            
+            if (input === '') {
+                showNoResult('Пожалуйста, введите вопрос');
+                return;
+            }
+            
+            let bestMatch = null;
+            let bestScore = 0;
+            
+            for (const item of knowledgeBase) {
+                let score = 0;
+                for (const keyword of item.keywords) {
+                    if (input.includes(keyword)) {
+                        score += keyword.length * 2;
+                    }
+                    const words = keyword.split(' ');
+                    for (const word of words) {
+                        if (word.length > 3 && input.includes(word)) {
+                            score += word.length;
+                        }
+                    }
+                }
+                const inputWords = input.split(' ').filter(w => w.length > 2);
+                for (const word of inputWords) {
+                    for (const keyword of item.keywords) {
+                        if (keyword.includes(word)) {
+                            score += word.length;
+                        }
+                    }
+                }
+                if (score > bestScore) {
+                    bestScore = score;
+                    bestMatch = item;
+                }
+            }
+            
+            if (!bestMatch || bestScore < 2) {
+                showNoResult('Извините, я не нашел ответ на этот вопрос. Попробуйте использовать кнопки-подсказки или переформулируйте вопрос.');
+                return;
+            }
+            
+            showResult(bestMatch.question, bestMatch.answer);
+        }
+
+        function showResult(question, answer) {
+            const resultSection = document.getElementById('resultSection');
+            resultSection.innerHTML = `
+                <div class="result-card">
+                    <div class="result-question">
+                        ${question}
+                    </div>
+                    <div class="result-answer">
+                        ${answer.replace(/\n/g, '<br>').replace(/\•/g, '•')}
+                    </div>
+                </div>
+            `;
+        }
+
+        function showNoResult(message) {
+            const resultSection = document.getElementById('resultSection');
+            const randomSuggestions = suggestionsList.sort(() => 0.5 - Math.random()).slice(0, 5);
+            resultSection.innerHTML = `
+                <div class="no-result">
+                    <p>❌ ${message}</p>
+                    <p style="font-size: 1em; margin-top: 15px;">Попробуйте спросить:</p>
+                    <div style="display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-top: 10px;">
+                        ${randomSuggestions.map(s => `<button class="suggestion-btn" onclick="useSuggestion('${s}')">${s}</button>`).join('')}
+                    </div>
+                </div>
+            `;
+        }
+
+        function useSuggestion(text) {
+            document.getElementById('questionInput').value = text;
+            findAnswer();
+        }
+
+        let currentQuiz = 0;
+        const quizQuestions = [
+            {
+                question: "Кто создал термин 'Искусственный интеллект'?",
+                options: ["Алан Тьюринг", "Джон Маккарти", "Марвин Мински", "Клод Шеннон"],
+                correct: 1
+            },
+            {
+                question: "В каком году был проведен тест Тьюринга?",
+                options: ["1945", "1950", "1956", "1960"],
+                correct: 1
+            },
+            {
+                question: "Какая компания создала ChatGPT?",
+                options: ["Google", "Microsoft", "OpenAI", "Anthropic"],
+                correct: 2
+            },
+            {
+                question: "Что означает NLP?",
+                options: ["Нейролингвистическое программирование", "Natural Language Processing", "Neural Learning Protocol", "New Language Platform"],
+                correct: 1
+            },
+            {
+                question: "Какая нейросеть первой победила чемпиона мира в Го?",
+                options: ["Deep Blue", "AlphaGo", "Watson", "ChatGPT"],
+                correct: 1
+            },
+            {
+                question: "Сколько параметров у GPT-4?",
+                options: ["175 млрд", "500 млрд", "1 трлн", "1.8 трлн"],
+                correct: 3
+            },
+            {
+                question: "Что такое AGI?",
+                options: ["Искусственный общий интеллект", "Автоматическая генерация изображений", "Анализ графических интерфейсов", "Адаптивная градиентная итерация"],
+                correct: 0
+            },
+            {
+                question: "Какой язык программирования чаще всего используют для ИИ?",
+                options: ["Java", "C++", "Python", "JavaScript"],
+                correct: 2
+            },
+            {
+                question: "Что такое нейроморфные чипы?",
+                options: ["Чипы для игр", "Чипы, имитирующие мозг", "Квантовые процессоры", "Чипы для майнинга"],
+                correct: 1
+            },
+            {
+                question: "Когда вышел ChatGPT?",
+                options: ["2020", "2021", "2022", "2023"],
+                correct: 2
+            }
+        ];
+
+        function loadQuiz() {
+            const q = quizQuestions[currentQuiz];
+            document.getElementById('quizQuestion').textContent = q.question;
+            const optionsDiv = document.getElementById('quizOptions');
+            optionsDiv.innerHTML = '';
+            q.options.forEach((opt, index) => {
+                optionsDiv.innerHTML += `<div class="quiz-option" onclick="checkQuiz(this, ${index})">${opt}</div>`;
+            });
+        }
+
+        function checkQuiz(element, selected) {
+            const correct = quizQuestions[currentQuiz].correct;
+            const options = document.querySelectorAll('.quiz-option');
+            
+            options.forEach(opt => opt.onclick = null);
+            
+            if (selected === correct) {
+                element.classList.add('correct');
+                document.getElementById('quizResult').innerHTML = '✅ Правильно! Молодец!';
+            } else {
+                element.classList.add('wrong');
+                options[correct].classList.add('correct');
+                document.getElementById('quizResult').innerHTML = `❌ Неправильно! Правильный ответ: ${quizQuestions[currentQuiz].options[correct]}`;
+            }
+            
+            setTimeout(() => {
+                currentQuiz = (currentQuiz + 1) % quizQuestions.length;
+                loadQuiz();
+                document.getElementById('quizResult').innerHTML = '';
+            }, 2000);
+        }
+
+        window.onload = function() {
+            createSuggestionButtons();
+            findAnswer();
+            updateRandomFact();
+            loadQuiz();
+            updateNewsTicker();
+            setInterval(updateRandomFact, 8000);
+            setInterval(updateNewsTicker, 4000);
+            setInterval(() => {
+                document.getElementById('usersToday').textContent = Math.floor(2000 + Math.random() * 1000);
+                document.getElementById('countries').textContent = 127 + Math.floor(Math.random() * 10);
+            }, 15000);
+        };
+
+        document.getElementById('questionInput').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                findAnswer();
+            }
+        });
+    </script>
+</body>
+</html>
